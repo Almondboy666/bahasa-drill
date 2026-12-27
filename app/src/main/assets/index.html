@@ -122,6 +122,7 @@ body{isolation:isolate}
 </main>
 <main id="v-timeline" hidden><section class="panel" id="time"></section></main>
 <main id="v-logbook" hidden><section class="panel" id="log"></section></main>
+<main id="v-crew" hidden><section class="panel" id="crewp"></section></main>
 <main id="v-lesson" hidden><div class="ltop"><button type="button" id="lx" aria-label="Close lesson">✕</button><div class="sea" id="lsea"><div class="bar"><i id="lbar"></i></div><svg class="goal" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><path class="tr" d="M18.2,38Q19.8,23.6 24.1,14L25.9,14Q23.4,24.799999999999997 22.4,38Z"/><path class="lf2" d="M25.0,14.0Q15.7,17.7 8.1,23.9Q15.7,21.9 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q14.2,9.0 5.4,19.0Q14.2,13.2 25.0,14.0Z"/><path class="lf2" d="M25.0,14.0Q17.4,0.8 11.2,12.9Q17.4,5.0 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q22.5,-1.4 20.4,10.3Q22.5,2.8 25.0,14.0Z"/><path class="lf2" d="M25.0,14.0Q27.5,-1.4 29.6,10.3Q27.5,2.8 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q32.6,0.8 38.8,12.9Q32.6,5.0 25.0,14.0Z"/><path class="lf2" d="M25.0,14.0Q35.8,9.0 44.6,19.0Q35.8,13.2 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q34.3,17.7 41.9,23.9Q34.3,21.9 25.0,14.0Z"/><circle class="tr" cx="23.8" cy="15.8" r="1.44"/><circle class="tr" cx="26.8" cy="16.1" r="1.44"/><path class="bch" d="M2,42Q12,33 24,35T42,42Z"/></svg><svg class="boat" viewBox="0 0 48 40" width="48" height="40" aria-hidden="true"><path class="ml" d="M23,31V5"/><path class="sl" d="M24,4Q42,12 41,27L24,28Z"/><path class="sl2" d="M24,16Q36,18 40.500,22L41,27L24,28Z"/><path class="hl" d="M3,27Q8,30 23,30T45,26Q41,37 32,37H15Q7,37 3,27Z"/><path class="ey" d="M37,32.500h3"/></svg></div></div><div class="deck"><div class="card lc" id="lcard"></div></div></main>
 <main id="v-practice" hidden>
   <div class="tabs" id="tabs">
@@ -155,7 +156,7 @@ body{isolation:isolate}
   </div>
 </main>
 </div>
-<nav class="nav" id="nav" aria-label="Main"><button type="button" data-v="journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17q4 4 9 4t9-4zM12 17V3q6 3 6 10h-6M9 7v6H6q0-4 3-6z"/></svg>Journey</button><button type="button" data-v="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11q2 0 2 2v12M7 12h5M7 16h3"/></svg>Practice</button><button type="button" data-v="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M11 6h9M11 12h7M11 18h9"/><circle cx="7" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Timeline</button><button type="button" data-v="logbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12q2 0 2 2v16H7q-2 0-2-2zM9 8h6M9 12h6M9 16h3"/></svg>Logbook</button></nav>
+<nav class="nav" id="nav" aria-label="Main"><button type="button" data-v="journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17q4 4 9 4t9-4zM12 17V3q6 3 6 10h-6M9 7v6H6q0-4 3-6z"/></svg>Journey</button><button type="button" data-v="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11q2 0 2 2v12M7 12h5M7 16h3"/></svg>Practice</button><button type="button" data-v="crew"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20q0-6 6.500-6t6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500q3.500 1.200 3.500 5.500"/></svg>Crew</button><button type="button" data-v="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M11 6h9M11 12h7M11 18h9"/><circle cx="7" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Timeline</button><button type="button" data-v="logbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12q2 0 2 2v16H7q-2 0-2-2zM9 8h6M9 12h6M9 16h3"/></svg>Logbook</button></nav>
 <script>
 {
 const W=[
@@ -611,6 +612,7 @@ chips();ask();
 }
 </script>
 <script src="data/sumatra.js"></script>
+<script src="crew.js"></script>
 <script src="journey.js"></script>
 </body>
 </html>

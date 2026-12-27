@@ -1,10 +1,18 @@
 // Offline support: use the newest page when online, the saved copy otherwise.
 const CACHE = 'bahasa-__VERSION__';
-const FILES = ['./', 'journey.css', 'journey.js', 'data/sumatra.js', 'fonts/baloo2.ttf', 'fonts/nunito.ttf', 'manifest.webmanifest', 'icons/192.png'];
+const FILES = ['./', 'journey.css', 'journey.js', 'crew.js', 'data/sumatra.js', 'fonts/baloo2.ttf', 'fonts/nunito.ttf', 'manifest.webmanifest', 'icons/192.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bahasa-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('push', e => {
+  let msg = 'There is news from your crew.'; try { msg = e.data.json().msg || msg } catch { }
+  e.waitUntil(self.registration.showNotification('Bahasa Drill', { body: msg, icon: 'icons/192.png', tag: 'crew' }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(c => c.length ? c[0].focus() : self.clients.openWindow('./')));
+});
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   if (e.request.mode === 'navigate') {

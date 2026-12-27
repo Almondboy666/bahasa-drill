@@ -37,12 +37,12 @@ const WHO={
 const line=([w,id,en],sh)=>`<div class="say${w=='you'?' me':''}">${w=='you'?'':WHO[w][1]}<div class="bub"${canTalk()?` data-say="${esc(id)}" role="button" tabindex="0"`:''}><b>${w=='you'?esc(me()):WHO[w][0]}</b><i lang="id">${esc(fill(id))}</i>${sh===false?'':`<small>${esc(fill(en))}</small>`}</div>${w=='you'?WHO.you[1]:''}</div>`;
 
 /* ---- views ---- */
-const V=['journey','practice','timeline','logbook'],SUB={journey:'Learn the language, island by island.',practice:'Free practice with everything so far.',timeline:'Your timeline grows with every lesson.',logbook:'Write your own Bahasa.'};
+const V=['journey','practice','crew','timeline','logbook'],SUB={journey:'Learn the language, island by island.',practice:'Free practice with everything so far.',crew:'Who reaches the island first?',timeline:'Your timeline grows with every lesson.',logbook:'Write your own Bahasa.'};
 function show(v){
   if(!V.includes(v))v='journey';st.view=v;save();document.body.classList.remove('inlesson');$('v-lesson').hidden=true;$('head').hidden=false;
   for(const x of V)$('v-'+x).hidden=x!=v;
   for(const b of document.querySelectorAll('.nav button'))b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  $('sub').textContent=SUB[v];({journey:drawJourney,timeline:drawTime,logbook:drawLog}[v]||(()=>{}))();scrollTo(0,0);
+  $('sub').textContent=SUB[v];({journey:drawJourney,timeline:drawTime,logbook:drawLog,crew:()=>window.Crew&&Crew.draw()}[v]||(()=>{}))();scrollTo(0,0);
 }
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
 
@@ -58,8 +58,13 @@ const lessonNo=()=>{let i=0;while(i<S.lessons.length&&S.lessons[i].id in st.done
 const stopDone=()=>'su-test' in st.done;
 function drawMap(){
   const lane='M'+PINS.map(p=>px(p[1],p[2]).join(',')).join('L');
-  $('mapbox').innerHTML=`<svg width="780" height="304" viewBox="0 0 1180 460" role="group" aria-label="Map of Indonesia">${Object.keys(L).map(k=>`<path class="isl${k=='sumatra'?' on':''}" d="${curve(L[k])}"/>`).join('')}<path class="sealane" d="${lane}"/>${PINS.map((p,i)=>{const [x,y]=px(p[1],p[2]),o=LAB[p[0]]||[0,44];return `<g class="pin${i==0?(stopDone()?' done':' on'):''}" data-p="${i}" tabindex="0" role="button" aria-label="${p[0]}${i?', not open yet':''}" transform="translate(${x},${y})"><circle r="${i==sel?23:19}"/><text class="n" y="6">${i==0&&stopDone()?'✓':i+1}</text><text x="${o[0]}" y="${o[1]}">${p[0]}</text></g>`}).join('')}</svg>`;
+  // everyone's boat sails down the strait of Malacca to Palembang
+  const way=[[98.6,5.4],[100.6,3.6],[102.6,2.3],[104.5,1],[105.6,-1.2],[106.9,-3]],C=window.Crew,mine={me:true,name:me(),lessons:C?C.mine():lessonNo(),id:'me'};
+  const fleet=[...(C?C.players().filter(p=>!p.me):[]),mine].sort((a,b)=>a.lessons-b.lessons),used={};
+  const boats=C?fleet.map(p=>{const f=Math.min(1,p.lessons/(S.lessons.length+1))*(way.length-1),i=Math.min(way.length-2,Math.floor(f)),t=f-i,[x,y]=px(way[i][0]+(way[i+1][0]-way[i][0])*t,way[i][1]+(way[i+1][1]-way[i][1])*t).map(Number),k=used[p.lessons]=(used[p.lessons]||0)+1;return `<g class="bt" transform="translate(${x+(k-1)*30},${y-(k-1)*46})">${C.boat(C.color(p),52)}<text x="56" y="30">${esc(p.name)}</text></g>`}).join(''):'';
+  $('mapbox').innerHTML=`<svg width="780" height="304" viewBox="0 0 1180 460" role="group" aria-label="Map of Indonesia">${Object.keys(L).map(k=>`<path class="isl${k=='sumatra'?' on':''}" d="${curve(L[k])}"/>`).join('')}<path class="sealane" d="${lane}"/>${PINS.map((p,i)=>{const [x,y]=px(p[1],p[2]),o=LAB[p[0]]||[0,44];return `<g class="pin${i==0?(stopDone()?' done':' on'):''}" data-p="${i}" tabindex="0" role="button" aria-label="${p[0]}${i?', not open yet':''}" transform="translate(${x},${y})"><circle r="${i==sel?23:19}"/><text class="n" y="6">${i==0&&stopDone()?'✓':i+1}</text><text x="${o[0]}" y="${o[1]}">${p[0]}</text></g>`}).join('')}${boats}</svg>`;
 }
+addEventListener('crew',()=>{if(!$('v-journey').hidden){const x=$('mapbox').scrollLeft;drawMap();$('mapbox').scrollLeft=x}});
 const pinGo=e=>{const g=e.target.closest('.pin');if(!g||(e.type=='keydown'&&e.key!='Enter'))return;sel=+g.dataset.p;const x=$('mapbox').scrollLeft;drawJourney();$('mapbox').scrollLeft=x};
 $('mapbox').addEventListener('click',pinGo);$('mapbox').addEventListener('keydown',pinGo);
 const due=()=>Object.keys(st.srs).filter(k=>st.srs[k].d<=today());
@@ -166,6 +171,7 @@ function finish(){
   let fresh=0;
   if(id!='review'&&pass){st.done[id]=Math.max(st.done[id]||0,p);if(l)for(const w of l.words)if(!st.srs[w[0]]){st.srs[w[0]]={b:0,d:today()+1};fresh++}}
   if(st.run&&st.run.id==id)st.run=null;save();
+  if(window.Crew&&pass)Crew.sync(id=='review'?'':isT?'Harbour test Sumatra':l.title);
   const T=isT?(pass?'You passed the harbour test!':'Not there yet'):id=='review'?'Review done':'Lesson done!';
   const txt=isT?(pass?'Sumatra is yours. One thing left: write to Bu Sari in your logbook.':'You need 80%. Repeat the lesson that felt hardest and try again. The questions change every time.'):id=='review'?'The words you knew stay away longer now. The others come back tomorrow.':`Your words come back tomorrow, then after 3 and 7 days, so they stay. New on your timeline: ${l.history.title}.`;
   put(`<div class="done"><p>${T}</p></div><div class="res"><div><b>${p}%</b>right first time</div><div><b>${run.ok}</b>of ${n} questions</div><div><b>${fresh||Object.keys(st.srs).length}</b>${fresh?'new words':'words met'}</div></div><p>${esc(txt)}</p>${go(isT&&pass?'Open my logbook':'Back to the map')}`);

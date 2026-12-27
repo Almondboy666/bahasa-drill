@@ -70,3 +70,14 @@ details.deep summary{cursor:pointer;font:800 17px "Baloo 2",sans-serif;color:var
 textarea{width:100%;min-height:170px;font:400 18px/1.5 Nunito,sans-serif;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);resize:vertical}
 textarea:focus{outline:3px solid var(--acc);border-color:transparent}
 .need{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}.need li::before{content:"○  ";color:var(--soft)}.need li.y{color:var(--ok);font-weight:700}.need li.y::before{content:"✓  ";color:var(--ok)}
+/* crew */
+.lb{display:block;font-weight:700;margin:12px 0 4px}#cf input{width:100%}#cc{text-transform:uppercase}
+.board{list-style:none;padding:0;margin:14px 0;display:grid;gap:12px}
+.board li{border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--tile)}.board li.me{border-color:var(--btn)}
+.who{display:flex;align-items:center;gap:10px}.who b{flex:1;font:800 19px/1.2 "Baloo 2",sans-serif;overflow-wrap:anywhere}.rk{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#3a1c08;font:800 16px "Baloo 2",sans-serif}.pt{font:800 18px "Baloo 2",sans-serif;color:var(--hi);white-space:nowrap}
+.lane{position:relative;height:44px;margin:4px 0 6px}.lane i{position:absolute;left:0;bottom:4px;height:8px;border-radius:9px;background:var(--acc)}.lane::before{content:"";position:absolute;inset:auto 0 4px;height:8px;border-radius:9px;background:light-dark(#bfe6e2,#0f3440)}.lane span{position:absolute;bottom:5px;transition:left .8s}
+.board small{color:var(--soft);font-size:14px;display:block}
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;background:light-dark(#f7ecd4,#142a31);border-radius:14px;padding:12px 16px}.codebox b{font:800 26px/1 "Baloo 2",sans-serif;letter-spacing:1px;user-select:all;white-space:nowrap}
+.on{color:var(--ok);font-weight:700}#cleave{margin-top:18px;font-size:15px}
+.bt text{font:800 17px Nunito,sans-serif;fill:light-dark(#17363b,#f5ecda);paint-order:stroke;stroke:light-dark(#bfe6e2,#0f3440);stroke-width:4px}
+.nav button{font-size:12px}

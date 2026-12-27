@@ -24,6 +24,7 @@ if (process.argv[2] === 'serve') {
   assert.equal(enc, 'DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A_yl95bQpu6cVPTpK4Mqgkf1CXztLVBSt2Ks3oZwbuwXPXLWyouBWLVWGNWQexSgSxsj_Qulcy4a-fN');
   const env = fakeEnv(), call = async (p, b, m = 'POST') => { const r = await worker.fetch(new Request('https://x' + p, { method: m, body: m === 'GET' ? undefined : typeof b === 'string' ? b : JSON.stringify(b) }), env); return { s: r.status, ...(await r.json()) } };
   const real = globalThis.fetch, pushed = []; globalThis.fetch = async (u, i) => { pushed.push([u, i]); return new Response('', { status: u.includes('gone') ? 410 : 201 }) };
+  for (const [o, want] of [['https://almondboy666.github.io', 'https://almondboy666.github.io'], ['https://appassets.androidplatform.net', 'https://appassets.androidplatform.net'], ['https://evil.example', 'https://almondboy666.github.io']]) { const r = await worker.fetch(new Request('https://x/sync', { method: 'OPTIONS', headers: { Origin: o } }), env); assert.equal(r.status, 204); assert.equal(r.headers.get('access-control-allow-origin'), want) }
   const a = await call('/create', { name: 'Armand' }); assert.equal(a.s, 200); assert.match(a.code, /^[A-Z2-9]{8}$/); assert.equal(a.players.length, 1);
   assert.equal((await call('/join', { code: 'AAAAAAAA', name: 'X' })).s, 404);
   const t = await call('/join', { code: a.code.toLowerCase(), name: 'armand' }); assert.equal(t.s, 409); assert.equal(t.taken, 'Armand');
