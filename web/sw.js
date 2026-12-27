@@ -1,0 +1,14 @@
+// Offline support: use the newest page when online, the saved copy otherwise.
+const CACHE = 'bahasa-__VERSION__';
+const FILES = ['./', 'fonts/baloo2.ttf', 'fonts/nunito.ttf', 'manifest.webmanifest', 'icons/192.png'];
+self.addEventListener('install', e => e.waitUntil(
+  caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bahasa-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.mode === 'navigate') {
+    const fresh = fetch(e.request, { cache: 'no-cache', signal: AbortSignal.timeout(4000) }).then(r => { if (!r.ok) throw r; return r; });
+    e.respondWith(fresh.catch(() => caches.match('./')));
+  } else e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
+});

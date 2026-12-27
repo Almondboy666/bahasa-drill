@@ -5,3 +5,4 @@ local.properties
 *.jks
 *.apk
 app/src/main/assets/fonts/*.ttf
+site/
