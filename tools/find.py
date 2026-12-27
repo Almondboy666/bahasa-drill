@@ -21,19 +21,21 @@ for key, queries in TOPICS.items():
     seen = {}
     if time.time() > END: print('no time for', key); continue
     for q in queries:
-        d = get(action='query', generator='search', gsrnamespace=6, gsrsearch=q + ' filetype:bitmap', gsrlimit=50, prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=500)
+        how = dict(generator='categorymembers', gcmtitle='Category:' + q[4:], gcmtype='file', gcmlimit=100) if q.startswith('cat:') else dict(generator='search', gsrnamespace=6, gsrsearch=q + ' filetype:bitmap', gsrlimit=50)
+        d = get(action='query', **how, prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=500)
         for p in d.get('query', {}).get('pages', []):
             i = p['imageinfo'][0]; m = i.get('extmetadata', {}); lic = clean(m.get('LicenseShortName', {}).get('value'))
             if not OK.match(lic) or i['width'] < 1000 or i['mime'] not in ('image/jpeg', 'image/png'): continue
             a = (m.get('Assessments', {}).get('value') or '').lower(); cats = (m.get('Categories', {}).get('value') or '')
             rank = 4 * ('featured' in a) + 3 * ('potd' in a) + 2 * ('quality' in a) + ('valued' in a) + 3 * bool(re.search(r'(winner|winning|finalist)', cats, re.I)) + bool(re.search(r'Wiki Loves', cats)) - p.get('index', 50) / 40
             seen[p['title']] = dict(title=p['title'], thumb=i['thumburl'], url=i['url'], page=i['descriptionurl'], w=i['width'], h=i['height'], lic=lic, licurl=clean(m.get('LicenseUrl', {}).get('value')), by=clean(m.get('Artist', {}).get('value'))[:120], desc=clean(m.get('ImageDescription', {}).get('value'))[:200], a=a, rank=round(rank, 2))
-    top = sorted(seen.values(), key=lambda x: -x['rank'])[:9]; cells = []
+    top = sorted(seen.values(), key=lambda x: -x['rank'])[:18]; cells = []
     for n, t in enumerate(top):
         try: im = Image.open(io.BytesIO(S.get(t['thumb'], timeout=15).content)).convert('RGB')
         except Exception: im = Image.new('RGB', (300, 200), 'red')
         im.thumbnail((300, 210)); c = Image.new('RGB', (306, 232), 'white'); c.paste(im, (3, 18)); ImageDraw.Draw(c).text((4, 3), f"{key}:{n}  {t['a'][:24]} {t['w']}x{t['h']}", fill='black'); cells.append(c); time.sleep(.3)
     res[key] = top; json.dump(res, open(OUT + '/found.json', 'w'), indent=1, ensure_ascii=False)
-    sh = Image.new('RGB', (306 * 9, 232), 'white')
-    for n, c in enumerate(cells): sh.paste(c, (306 * n, 0))
+    if not cells: print(key, 0, flush=True); continue
+    sh = Image.new('RGB', (306 * 9, 232 * ((len(cells) + 8) // 9)), 'white')
+    for n, c in enumerate(cells): sh.paste(c, (306 * (n % 9), 232 * (n // 9)))
     sh.save(f'{OUT}/{key}.jpg', quality=80); print(key, len(seen), flush=True)

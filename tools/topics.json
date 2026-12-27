@@ -1,1 +1,117 @@
-{"komodo":["Varanus komodoensis Rinca","Komodo dragon"],"rafflesia":["Rafflesia arnoldii flower"],"ship_relief":["Borobudur ship","Borobudur relief boat"],"nias":["hombo batu Nias","lompat batu Nias"],"kedukan":["Prasasti Kedukan Bukit"],"pasai":["Makam Sultan Malikussaleh"],"pempek":["pempek"],"train":["kereta api jembatan","Indonesian train bridge"],"boat_sail":["perahu layar Indonesia","perahu Madura sailing","Balinese fishing boat sail jukung Amed"],"boat_pinisi":["pinisi","phinisi Labuan Bajo","Bugis schooner sail"],"boat_sandeq":["Sandeq","lepa Bajau boat","perahu sandeq"],"boat_old":["Tropenmuseum prahu sailing","prauw Nederlands-Indië zeil","Madurese sailing boat"],"boat_ship":["Borobudur ship replica Samudra Raksa","Samudra Raksa museum"],"woman":["Balinese woman ceremony","perempuan Indonesia kebaya","Javanese woman market"],"man":["Baduy Banten","Dayak man traditional","Toraja man"],"dani":["Dani Papua warrior","Baliem Valley Festival","Asmat"],"school":["siswa sekolah dasar","murid SD Indonesia"],"dinner":["makan bersama","megibung Bali","Lebaran keluarga"],"warung":["warung Indonesia","kaki lima Jakarta","penjual makanan"],"farmer":["petani sawah","farmer rice field Indonesia harvest"],"horse":["Sumba horse Pasola","karapan sapi Madura"],"proboscis":["proboscis monkey Borneo","Nasalis larvatus"],"cendrawasih":["bird of paradise Paradisaea","cenderawasih"],"lawu":["Sumbing Merapi volcano sunrise","Mount Merapi"],"becak":["becak driver","pengemudi becak"],"ngarai":["Ngarai Sianok","Bukittinggi Sumatra"],"dieng":["Dieng plateau"],"mentawai":["Mentawai Siberut","Mentawai surfing"],"kids_play":["Indonesian children playing","anak-anak bermain"],"pramuka":["Indonesian flag ceremony","Monas Jakarta"]}
+{
+ "fp": [
+  "cat:Featured pictures of Indonesia"
+ ],
+ "qi": [
+  "cat:Quality images of Indonesia"
+ ],
+ "people": [
+  "cat:People of Indonesia",
+  "cat:Quality images of people of Indonesia",
+  "cat:Featured pictures of people of Indonesia"
+ ],
+ "women": [
+  "cat:Women of Indonesia",
+  "cat:Women in Bali",
+  "cat:Women of Bali"
+ ],
+ "children": [
+  "cat:Children of Indonesia",
+  "cat:Children in Bali"
+ ],
+ "farmers": [
+  "cat:Farmers of Indonesia",
+  "cat:Farmers in Bali",
+  "cat:Rice farming in Indonesia"
+ ],
+ "dani": [
+  "cat:Dani people",
+  "cat:Baliem Valley Festival",
+  "cat:Asmat people",
+  "cat:Papuan people"
+ ],
+ "pinisi": [
+  "cat:Pinisi",
+  "cat:Pinisi ships",
+  "cat:Phinisi"
+ ],
+ "sandeq": [
+  "cat:Sandeq",
+  "cat:Sandeq boats"
+ ],
+ "jukung": [
+  "cat:Jukung",
+  "cat:Jukungs of Bali",
+  "cat:Jukung in Bali"
+ ],
+ "perahu": [
+  "cat:Perahu",
+  "cat:Traditional boats of Indonesia",
+  "cat:Sailing ships of Indonesia",
+  "cat:Boats of Indonesia"
+ ],
+ "replica": [
+  "cat:Samudra Raksa",
+  "cat:Borobudur ship",
+  "cat:Borobudur Ship"
+ ],
+ "pasola": [
+  "cat:Pasola"
+ ],
+ "karapan": [
+  "cat:Karapan sapi"
+ ],
+ "becak": [
+  "cat:Becaks",
+  "cat:Cycle rickshaws in Indonesia",
+  "cat:Becak"
+ ],
+ "warung": [
+  "cat:Warungs",
+  "cat:Warung",
+  "cat:Street food in Indonesia"
+ ],
+ "nasalis": [
+  "cat:Nasalis larvatus",
+  "cat:Featured pictures of Nasalis larvatus"
+ ],
+ "paradise": [
+  "cat:Paradisaea minor",
+  "cat:Paradisaea rubra",
+  "cat:Cicinnurus respublica"
+ ],
+ "nias": [
+  "cat:Stone jumping in Nias",
+  "cat:Hombo batu",
+  "cat:Fahombo"
+ ],
+ "rafflesia": [
+  "cat:Rafflesia arnoldii",
+  "cat:Rafflesia arnoldii (flower)"
+ ],
+ "relief": [
+  "cat:Borobudur ship reliefs",
+  "cat:Ship reliefs of Borobudur",
+  "cat:Reliefs of Borobudur"
+ ],
+ "pempek": [
+  "cat:Pempek"
+ ],
+ "sianok": [
+  "cat:Ngarai Sianok",
+  "cat:Sianok Canyon"
+ ],
+ "merapi": [
+  "cat:Mount Merapi",
+  "cat:Merapi"
+ ],
+ "monas": [
+  "cat:National Monument (Indonesia)",
+  "cat:National Monument, Jakarta",
+  "cat:Monumen Nasional"
+ ],
+ "kedukan": [
+  "cat:Kedukan Bukit Inscription",
+  "cat:Kedukan Bukit inscription"
+ ]
+}
