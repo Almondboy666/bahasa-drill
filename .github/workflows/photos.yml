@@ -14,7 +14,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q pillow requests
       - if: inputs.run == 'find'
-        run: python tools/find.py tools/topics.json work
+        run: mkdir -p work && python tools/map.py work && python tools/find.py tools/topics.json work
       - if: inputs.run == 'fetch'
         run: pip install -q "rembg[cpu]" numpy && python tools/fetch.py work
       - name: Save the result on a work branch
