@@ -2,7 +2,7 @@ name: Build app
 on:
   push:
     branches: [main]
-    paths-ignore: ['web/**', 'server/**', '.github/workflows/server.yml', '.github/workflows/pages.yml', 'README.md']
+    paths-ignore: ['web/**', 'server/**', 'tools/**', '.github/workflows/photos.yml', '.github/workflows/server.yml', '.github/workflows/pages.yml', 'README.md']
   workflow_dispatch:
 permissions:
   contents: write

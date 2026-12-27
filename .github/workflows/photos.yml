@@ -1,0 +1,23 @@
+name: Collect photos
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: 'Command', type: choice, options: [find, fetch], default: find }
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pillow requests
+      - if: inputs.run == 'find'
+        run: python tools/find.py tools/topics.json work
+      - if: inputs.run == 'fetch'
+        run: pip install -q "rembg[cpu]" numpy && python tools/fetch.py work
+      - name: Save the result on a work branch
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan photo-work; git rm -rq --cached .; git add -f work; git commit -qm "Photo work files"; git push -f origin photo-work
