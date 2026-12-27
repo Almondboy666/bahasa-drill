@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahasa word drill</title>
+<style>
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo2.ttf);font-weight:400 800}
+@font-face{font-family:Nunito;src:url(fonts/nunito.ttf);font-weight:200 1000}
+/* VOICE: warm, playful, fast — a drill that cheers you on
+   IDEA: a card from an Indonesian warung menu board, one item at a time
+   PICTURE: the big flashcard itself, at the top, with the answer area under it
+   COLOUR and TYPE: merah red field, white card, kunyit yellow accent; Baloo 2 + Nunito
+   LAYOUT: tabs, card, then options and progress grid; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#b3122a,#2a0b10);--card:light-dark(#fffaf3,#3a1419);--ink:light-dark(#2b1416,#fbeee6);--soft:light-dark(#7a5a5c,#c9a9a6);--acc:#f2a900;--ok:light-dark(#1f7a4a,#5fd39a);--bad:light-dark(#b3122a,#ff7a85);--line:light-dark(#ead9cc,#5a2a30);--tile:light-dark(#fff,#24090d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,14px) 60px}
+h1{font:800 clamp(28px,6vw,40px)/1.05 "Baloo 2",system-ui,sans-serif;color:#fff;margin:0 0 4px;text-wrap:balance}
+.sub{color:#ffe3c2;margin:0 0 14px;font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;background:rgba(255,255,255,.14);color:#fff;font:800 18px "Baloo 2",sans-serif;border-radius:14px;min-height:48px;padding:8px 6px}
+.tab[aria-pressed=true]{background:var(--acc);color:#2b1416}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stat{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.stat b{color:var(--acc)}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 14px 0 rgba(0,0,0,.18),0 24px 50px rgba(0,0,0,.25);position:relative}
+.card::before{content:"";position:absolute;inset:10px;border:2px dashed var(--line);border-radius:16px;pointer-events:none}
+.card>*{position:relative}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);font-weight:700}
+.dots{letter-spacing:3px;white-space:nowrap}
+.dir{font-size:14px;color:var(--soft);margin:18px 0 2px}
+.hint{font-style:italic;color:var(--soft);margin:0 0 4px}
+.prompt{font:800 clamp(34px,8vw,52px)/1.1 "Baloo 2",system-ui,sans-serif;margin:0 0 18px;text-wrap:balance;overflow-wrap:anywhere}
+.prompt.s{font-size:clamp(22px,5vw,30px);line-height:1.25}
+.prompt u{text-decoration:none;color:var(--acc);border-bottom:3px solid var(--acc)}
+.prompt.wr{text-decoration:underline wavy var(--bad) 2px;text-underline-offset:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 220px;font:700 20px Nunito,sans-serif;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--tile);color:var(--ink);min-height:54px}
+input[type=text]:focus{outline:3px solid var(--acc);border-color:transparent}
+button{font:800 16px "Baloo 2",sans-serif;border:0;border-radius:14px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--acc);color:#2b1416}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{cursor:default}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.opts{display:grid;gap:8px;margin-bottom:4px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;background:var(--tile);color:var(--ink);border:2px solid var(--line);font:700 17px Nunito,sans-serif;min-height:52px}
+.opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--line);font-size:14px}
+.opt.good{border-color:var(--ok);background:light-dark(#dff3e7,#173a28)}
+.opt.no{border-color:var(--bad);background:light-dark(#fde3e6,#4a1218)}
+.opt:disabled:not(.good):not(.no){opacity:.6}
+.line{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.line:empty::before{content:"Tap the words in the right order";color:var(--soft);padding-inline:8px;font-size:15px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;min-height:44px}
+.tile{background:var(--tile);color:var(--ink);border:2px solid var(--line);font:700 18px Nunito,sans-serif;padding:8px 14px}
+.line .tile{border-color:var(--acc)}
+.fb{min-height:52px;margin:12px 0 8px;font-size:17px}
+.fb .ok{color:var(--ok);font-weight:800}.fb .bad{color:var(--bad);font-weight:800}
+.fb .tip{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.fb .why{display:block;margin-top:6px;font-size:16px}
+.fb .ans{font:800 22px "Baloo 2",sans-serif}
+.card.pop{animation:pop .35s}.card.shake{animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.03)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.card.pop,.card.shake{animation:none}.bar i{transition:none}}
+.panel{background:var(--card);border-radius:18px;padding:18px;margin-top:22px}
+.panel h2{font:800 20px/1.2 "Baloo 2",sans-serif;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:transparent;border:2px solid var(--line);color:var(--ink);font:700 14px Nunito,sans-serif;padding:8px 14px;border-radius:999px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.w{display:flex;justify-content:space-between;gap:6px;padding:6px 10px;border-radius:10px;background:light-dark(#f6ebe1,#2b0e12);font-size:14px}
+.w span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w.m{background:light-dark(#dff3e7,#173a28)}
+.w span:last-child{white-space:nowrap;color:var(--acc);letter-spacing:1px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.done{text-align:center;padding:20px 0}
+.done p{font:800 30px "Baloo 2",sans-serif;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bahasa word drill</h1>
+  <p class="sub">English ↔ Bahasa. Something counts as learned after 3 correct in a row, with other cards in between. A mistake resets it to 0 and brings it back after 3 cards.</p>
+  <div class="tabs" id="tabs">
+    <button type="button" class="tab" data-m="w">Words</button>
+    <button type="button" class="tab" data-m="s">Sentences</button>
+    <button type="button" class="tab" data-m="g">Grammar</button>
+  </div>
+  <div class="stats">
+    <span class="stat">Learned <b id="sM">0</b>/<span id="sT">0</span></span>
+    <span class="stat">Combo <b id="sC">0</b></span>
+    <span class="stat">Best <b id="sB">0</b></span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+
+  <div class="card" id="card"></div>
+
+  <div class="panel">
+    <h2 id="h1">Direction</h2>
+    <div class="chips" id="dirs"></div>
+    <h2 id="h2">Which words</h2>
+    <div class="chips" id="cats"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Your progress</h2>
+    <div class="grid" id="grid"></div>
+    <div class="foot">
+      <button class="ghost" id="reset">Reset progress</button>
+    </div>
+  </div>
+</div>
+<script>
+{
+const W=[
+['aku','I',['i','me'],'People',''],
+['kamu','you',['you'],'People','The person you are talking to.'],
+['dia','he / she',['he','she','he she','she he','him','her'],'People','dia ≈ Dutch "die" (that one over there).'],
+['kita','we',['we','us'],'People',''],
+['anak','child',['child','kid'],'People',''],
+['anak2','children',['children','kids'],'People','Word twice = plural.',['anak anak']],
+['keluarga','family',['family'],'People','ke-lu-ar-ga'],
+['teman','friend',['friend'],'People','teman ≈ teammate.'],
+['orang','person',['person','human','people'],'People','dia orangnya baik = he is a nice person.'],
+['penyanyi','singer',['singer'],'People','nyanyi = sing → penyanyi = singer.'],
+['artis','actor / actress',['actor','actress','artist','celebrity','star'],'People',''],
+['mas','younger man',['younger man','young man','guy'],'People',''],
+['mba','younger woman',['younger woman','young woman','girl'],'People','',['mbak']],
+['pak','older man',['older man','sir','mister','mr'],'People',''],
+['bu','older woman',['older woman','madam','mrs','maam'],'People','',['ibu']],
+['apa','what? / do…? (yes-no question)',['what','do'],'Questions','At the front = yes/no question. At the back = asks for the thing.'],
+['kapan','when?',['when'],'Questions',''],
+['di mana','where? (at / in)',['where','where at','in where','at where'],'Questions','di = in/at/on.',['dimana']],
+['ke mana','where to?',['where to','to where','where'],'Questions','ke = to.',['kemana']],
+['dari mana','where from?',['where from','from where'],'Questions','dari = from.'],
+['mana','where / which (in questions)',['where','which'],'Questions',''],
+['kenapa','why?',['why'],'Questions',''],
+['siapa','who?',['who'],'Questions',''],
+['gimana','how?',['how'],'Questions','Casual. Textbook: bagaimana.',['bagaimana']],
+['berapa','how much / how many?',['how much','how many'],'Questions','For numbers. jam berapa = what time.'],
+['jam berapa','what time is it?',['what time','what time is it'],'Questions',''],
+['mau','want',['want','to want'],'Verbs',''],
+['suka','like',['like','to like'],'Verbs','su-ka ≈ sugar (Dutch suiker). Not saku = pocket!'],
+['bisa','can',['can','be able to','able'],'Verbs','The crowd shouts "bis!" (encore) when you can do it.'],
+['makan','eat (verb)',['eat','to eat'],'Verbs','"Ma, can I eat?" Spelled with a k.'],
+['minum','drink (verb)',['drink','to drink'],'Verbs','Think mineral water.'],
+['belajar','study / learn',['study','learn','to study','to learn'],'Verbs','be-la-JAR: learning takes a year (Dutch jaar).'],
+['masak','cook',['cook','to cook'],'Verbs',''],
+['nyanyi','sing',['sing','to sing'],'Verbs',''],
+['tulis','write',['write','to write'],'Verbs',''],
+['pergi ke','go to',['go to','to go to','go'],'Verbs',''],
+['ketemu','meet',['meet','to meet'],'Verbs','ke-te-mu ≈ Dutch ont-moe-ten.'],
+['nyetir','drive',['drive','to drive'],'Verbs',''],
+['berantem','fight',['fight','to fight','argue','quarrel'],'Verbs',''],
+['mulai','start / begin',['start','begin','to start'],'Verbs',''],
+['lihat','see / look',['see','look','watch','to see'],'Verbs',''],
+['lanjut','next / continue',['next','continue','go on'],'Verbs',''],
+['ada','have / there is',['have','there is','there are','exist'],'Verbs','gak ada = don\'t have / there isn\'t.'],
+['makanan','food',['food'],'Things (-an)','makan + an = the thing.'],
+['minuman','a drink / drinks',['drink','drinks','a drink','beverage'],'Things (-an)','minum + an = the thing.'],
+['nyanyian','song (from nyanyi + an)',['song','a song'],'Things (-an)','nyanyi + an. In daily talk: lagu.'],
+['tulisan','text / writing',['text','writing'],'Things (-an)','tulis + an.'],
+['keindahan','beauty',['beauty'],'Things (-an)','ke + indah + an = the beauty.'],
+['air','water',['water'],'Food & things','Say: a-eer.'],
+['air putih','drinking water',['drinking water'],'Food & things','putih = white, so "white water".'],
+['sungai','river',['river'],'Food & things',''],
+['laut','sea',['sea'],'Food & things',''],
+['ayam','chicken',['chicken'],'Food & things',''],
+['goreng','fried',['fried'],'Food & things','nasi goreng = fried rice.'],
+['bubur','porridge',['porridge'],'Food & things',''],
+['anjing','dog',['dog'],'Food & things',''],
+['kucing','cat',['cat'],'Food & things','Write c, say ch: koo-ching.'],
+['mobil','car',['car'],'Food & things',''],
+['rumah','house / home',['house','home'],'Food & things',''],
+['lagu','song (everyday word)',['song'],'Food & things',''],
+['musik','music',['music'],'Food & things',''],
+['film','movie / film',['movie','film'],'Food & things',''],
+['negara','country',['country','nation'],'Food & things','negaranya = the/its country.'],
+['jam','hour / clock',['hour','clock','time','oclock'],'Food & things',''],
+['Belanda','the Netherlands',['netherlands','the netherlands','holland'],'Food & things',''],
+['Jepang','Japan',['japan'],'Food & things',''],
+['pinter','smart',['smart','clever'],'Describing','pinter = Dutch pienter (smart)!',['pintar']],
+['cantik','pretty / beautiful (a woman)',['beautiful','pretty'],'Describing','Say: chan-tik. For a place use indah.'],
+['indah','beautiful (a place, a view)',['beautiful','lovely'],'Describing','keindahan = beauty.'],
+['baik','good / nice (person, feeling)',['good','nice','fine','well','kind'],'Describing','aku baik = I\'m good.'],
+['bagus','good (quality of a thing)',['good','nice','great'],'Describing','gak bagus = not good.'],
+['favorit','favorite',['favorite','favourite'],'Describing','Goes after the noun: artis favorit kamu.'],
+['cinta','love',['love'],'Describing','Say: chin-ta.'],
+['banget','very',['very','really'],'Describing','Goes after the word: pinter banget.'],
+['berisik','noisy',['noisy','loud'],'Describing','Jangan berisik = be quiet.'],
+['terakhir','last',['last','the last'],'Describing','terakhir kali = the last time.'],
+['yang','that / which (linking)',['that','which','who','the one'],'Small words','The linking hook: minuman yang aku suka.'],
+['itu','that (pointing)',['that','this'],'Small words','Points, goes after: anak itu.'],
+['lagi','-ing (doing now)',['ing','doing now','currently','in the middle of'],'Small words','Before the verb: aku lagi makan. (After the verb = again/more.)'],
+['juga','also / too',['also','too'],'Small words',''],
+['buat','for / to (in order to)',['for','to','in order to'],'Small words','Purpose (to/for): pergi ke Jogja buat ketemu…'],
+['karena','because',['because','since'],'Small words',''],
+['bakal','will',['will','going to','gonna'],'Small words','aku bakal pergi = I will go.'],
+['gak','no / not',['no','not','dont'],'Small words','Casual. Also nggak / tidak.',['nggak','enggak','tidak','ga']],
+['di','in / at / on',['in','at','on'],'Small words',''],
+['ke','to (direction)',['to'],'Small words',''],
+['dari','from',['from'],'Small words',''],
+['dan','and',['and'],'Small words',''],
+['kali','time (as in "last time")',['time','times'],'Small words',''],
+['bareng','together',['together'],'Small words',''],
+['sekarang','now',['now','right now'],'Small words','Usually at the end of the sentence.'],
+['besok','tomorrow',['tomorrow'],'Small words','Tomorrow I visit (Dutch bezoek).'],
+['cuma','just / only',['just','only'],'Small words','Say: choo-ma. Goes before mau: aku cuma mau…'],
+['jangan','don\'t',['dont','do not'],'Small words','Jangan berisik = don\'t be noisy.'],
+['dulu','first / for now',['first','for now'],'Small words',''],
+['iya','yes',['yes'],'Expressions',''],
+['sama','same',['same','the same'],'Expressions',''],
+['sama2','you\'re welcome',['youre welcome','you are welcome','welcome'],'Expressions','',['sama sama']],
+['kabar','news / update',['news','update'],'Expressions','apa kabar = how are you.'],
+['apa kabar','how are you?',['how are you'],'Expressions',''],
+['aku baik','I\'m good',['im good','i am good','im fine','i am fine'],'Expressions',''],
+['gak mau','don\'t want',['dont want','do not want','i dont want'],'Expressions',''],
+['gak ada','don\'t have / there isn\'t',['dont have','there isnt','there is not','do not have','nothing'],'Expressions',''],
+['dadah','bye bye',['bye','bye bye','goodbye'],'Expressions','']
+].map(([id,en,acc,cat,tip,alt])=>({id,en,acc,cat,tip,alt:alt||[]}));
+
+// sentences: [bahasa, [bahasa alts], english, [english alts], word to blank, topic, tip]
+const S=[
+['Aku mau bubur ayam.',[],'I want chicken porridge.',['i want a chicken porridge'],'mau','Want, like, can',''],
+['Besok aku mau pergi ke Jogja.',['Aku mau pergi ke Jogja besok.'],'Tomorrow I want to go to Jogja.',['i want to go to jogja tomorrow','tomorrow i wanna go to jogja'],'besok','Want, like, can',''],
+['Aku mau pergi ke Jogja buat ketemu keluarga aku.',['Aku mau pergi ke Jogja buat ketemu keluargaku.'],'I want to go to Jogja to meet my family.',['i wanna go to jogja to meet my family'],'buat','Want, like, can','buat = to (purpose).'],
+['Aku juga suka nasi goreng.',[],'I also like nasi goreng.',['i like nasi goreng too','i also like fried rice'],'juga','Want, like, can','juga goes right after who.'],
+['Dia suka pergi ke Bali.',[],'He likes to go to Bali.',['she likes to go to bali','he likes going to bali','she likes going to bali'],'suka','Want, like, can',''],
+['Aku bisa nyetir mobil.',[],'I can drive a car.',[],'bisa','Want, like, can',''],
+['Kita bisa belajar sekarang.',['Sekarang kita bisa belajar.'],'We can study now.',['we can learn now'],'sekarang','Want, like, can',''],
+['Aku dan kamu bisa belajar bareng.',['Kamu dan aku bisa belajar bareng.'],'You and I can study together.',['me and you can study together','i and you can study together','you and me can study together'],'bareng','Want, like, can',''],
+['Apa makanan yang kamu suka?',[],'Which food do you like?',['what food do you like','what food that you like'],'yang','yang (linking)','yang + who + suka is one block.'],
+['Makanan yang aku suka nasi goreng.',['Makanan yang aku suka adalah nasi goreng.'],'The food that I like is nasi goreng.',['the food i like is nasi goreng'],'yang','yang (linking)',''],
+['Minuman yang aku suka air putih.',[],'The drink that I like is drinking water.',['the drink i like is water','the drink that i like is water','the drink i like is drinking water'],'minuman','yang (linking)',''],
+['Kamu mau minuman apa?',[],'Which drink do you want?',['what drink do you want'],'minuman','yang (linking)','apa at the back asks for the thing.'],
+['Dia cantik.',[],'She is beautiful.',['shes beautiful','she is pretty','shes pretty'],'cantik','Possessive & describing','No word for "is" needed.'],
+['Anak itu pinter banget.',[],'That child is very smart.',['that kid is very smart','that child is really smart'],'itu','Possessive & describing','itu points, goes after the word.'],
+['Kucing Armand pinter.',[],'Armand\'s cat is smart.',[],'kucing','Possessive & describing','Thing first, owner after.'],
+['Aku lagi makan ayam goreng sekarang.',['Sekarang aku lagi makan ayam goreng.'],'I\'m eating fried chicken right now.',['i am eating fried chicken right now','im eating fried chicken now','i am eating fried chicken now'],'lagi','lagi (-ing)','lagi before the verb = -ing.'],
+['Kita lagi belajar Bahasa Indonesia.',[],'We are studying Bahasa Indonesia.',['were studying bahasa indonesia','we are studying indonesian','were studying indonesian'],'lagi','lagi (-ing)',''],
+['Apa kamu suka nasi goreng?',['Kamu suka nasi goreng?'],'Do you like nasi goreng?',['do you like fried rice'],'apa','apa (what / do)','apa at the front = yes/no question.'],
+['Apa kabar?',[],'How are you?',[],'kabar','apa (what / do)',''],
+['Kamu suka makanan apa?',[],'What food do you like?',['which food do you like'],'apa','apa (what / do)','apa at the back asks for the thing.'],
+['Apa kamu mau makan?',['Kamu mau makan?'],'Do you want to eat?',['do you wanna eat'],'apa','apa (what / do)',''],
+['Kapan kamu mau pergi ke Bali?',['Kapan kamu mau ke Bali?'],'When do you want to go to Bali?',['when do you wanna go to bali'],'kapan','kapan (when)',''],
+['Aku bakal pergi ke Bali besok.',['Besok aku bakal pergi ke Bali.','Aku bakal ke Bali besok.'],'I will go to Bali tomorrow.',['ill go to bali tomorrow','tomorrow i will go to bali'],'bakal','kapan (when)','bakal = will.'],
+['Kapan kamu mulai belajar Bahasa Indonesia?',[],'When did you start studying Bahasa Indonesia?',['when did you start learning bahasa indonesia','when did you start to study bahasa indonesia','when did you start learning indonesian','when did you start studying indonesian'],'mulai','kapan (when)','No extra "to" word: mulai belajar.'],
+['Kapan terakhir kali kamu ke Indonesia?',[],'When was the last time you went to Indonesia?',['when did you last go to indonesia','when was the last time you were in indonesia'],'terakhir','kapan (when)','terakhir kali = the last time.'],
+['Aku lagi di Bali sekarang.',['Sekarang aku lagi di Bali.'],'I\'m in Bali right now.',['i am in bali right now','im in bali now','i am in bali now'],'di','di / ke / dari mana','di = in/at.'],
+['Kamu lagi di mana?',['Kamu di mana?'],'Where are you right now?',['where are you','where are you now'],'di mana','di / ke / dari mana','di mana = where (at).'],
+['Aku lagi di rumah.',['Aku di rumah.'],'I\'m at home.',['i am at home','im at my house','i am at my house','im home'],'rumah','di / ke / dari mana',''],
+['Iya, aku lagi di Jakarta.',['Iya, aku di Jakarta.'],'Yes, I\'m in Jakarta.',['yes i am in jakarta','yes im in jakarta right now'],'iya','di / ke / dari mana',''],
+['Kamu mau ke mana?',['Kamu mau pergi ke mana?'],'Where do you want to go?',['where do you wanna go'],'ke mana','di / ke / dari mana','ke mana = where to.'],
+['Aku mau ke Jakarta.',['Aku mau pergi ke Jakarta.'],'I want to go to Jakarta.',['i wanna go to jakarta'],'ke','di / ke / dari mana','pergi can be dropped.'],
+['Kamu dari mana?',[],'Where are you from?',[],'dari mana','di / ke / dari mana','dari mana = where from.'],
+['Aku dari Belanda.',[],'I\'m from the Netherlands.',['i am from the netherlands','im from netherlands','i am from netherlands','im from holland'],'dari','di / ke / dari mana',''],
+['Dia orangnya baik.',[],'He\'s a nice person.',['he is a nice person','she is a nice person','shes a nice person','he is a good person','she is a good person'],'orangnya','Describing people','orangnya = (as a) person.'],
+['Aku baik.',[],'I\'m good.',['i am good','im fine','i am fine'],'baik','Describing people',''],
+['Kenapa kamu mau belajar Bahasa Indonesia?',[],'Why do you want to learn Bahasa Indonesia?',['why do you want to study bahasa indonesia','why do you wanna learn indonesian','why do you want to learn indonesian'],'kenapa','kenapa & karena',''],
+['Aku mau belajar Bahasa Indonesia karena aku mau pinter.',[],'I want to learn Bahasa Indonesia because I want to be smart.',['i want to study bahasa indonesia because i want to be smart','i want to learn indonesian because i want to be smart'],'karena','kenapa & karena','karena = because.'],
+['Aku mau pergi ke Indonesia buat lihat keindahan negaranya.',[],'I want to go to Indonesia to see the beauty of the country.',['i wanna go to indonesia to see the beauty of the country','i want to go to indonesia to see the beauty of its country'],'lihat','kenapa & karena','negaranya = the/its country.'],
+['Siapa penyanyi yang kamu suka?',[],'Which singer do you like?',['who is the singer you like','what singer do you like','who is the singer that you like'],'siapa','siapa (who)','siapa for people, also when English says "which singer".'],
+['Aku suka Taylor Swift karena aku suka musik country.',[],'I like Taylor Swift because I like country music.',[],'musik','siapa (who)',''],
+['Siapa artis favorit kamu?',[],'Who is your favorite actor?',['who is your favourite actor','who is your favorite actress','who is your favorite artist','whos your favorite actor'],'favorit','siapa (who)','favorit goes after the noun.'],
+['Gimana Bahasa Indonesia kamu?',[],'How is your Indonesian?',['hows your indonesian','how is your bahasa indonesia','hows your bahasa indonesia'],'gimana','gimana, gak, berapa',''],
+['Gak bagus.',[],'Not good.',['its not good','it is not good'],'gak','gimana, gak, berapa','gak = not.'],
+['Aku gak mau.',[],'I don\'t want to.',['i do not want to','i dont want','i dont want it'],'gak','gimana, gak, berapa',''],
+['Jam berapa?',['Jam berapa sekarang?'],'What time is it?',['what time'],'berapa','gimana, gak, berapa','berapa = how much/many.']
+].map(([id,alt,en,enAlt,b,cat,tip])=>({id,alt,en,enAlt,b,cat,tip}));
+
+// quiz: [topic, question, [correct option, ...wrong options], explanation]
+const Q=[
+['Word order','"I like nasi goreng." Which is correct?',['Aku suka nasi goreng.','Aku nasi goreng suka.','Suka aku nasi goreng.','Nasi goreng suka aku.'],'Same order as English: who + verb + what. Dutch says "ik vind nasi goreng lekker" with the key word at the end, but in Bahasa suka comes right after who.'],
+['Word order','"He can cook." Which is correct?',['Dia bisa masak.','Dia masak bisa.','Bisa dia masak.'],'Helper verbs (mau, bisa, suka) come right after who and before the main verb: dia + bisa + masak.'],
+['Word order','"I want to eat now." Which is correct?',['Aku mau makan sekarang.','Aku makan mau sekarang.','Aku mau lagi makan sekarang.'],'mau goes before the verb. mau (want) and lagi (doing now) do not go together: you either want it or you are doing it.'],
+['Word order','"You and I can study together." Which is correct?',['Aku dan kamu bisa belajar bareng.','Aku dan kamu bareng bisa belajar.','Bisa aku dan kamu belajar bareng.'],'who (aku dan kamu) + bisa + belajar, and bareng (together) goes at the end.'],
+['Word order','"I also like chicken." Which is correct?',['Aku juga suka ayam.','Juga aku suka ayam.','Aku suka juga ayam.'],'juga (also) goes right after who, before the verb: aku + juga + suka.'],
+['Possessive & describing','How do you say "her dog"?',['anjing dia','dia anjing','dia punya'],'Possession: thing first, owner after. Careful: "dia anjing" means "she is a dog", which is an insult!'],
+['Possessive & describing','How do you say "my family"?',['keluarga aku','aku keluarga','keluarga yang aku'],'Thing first, owner after: keluarga (family) + aku (me).'],
+['Possessive & describing','What does "Kamu anjing" mean?',['You are a dog (an insult!)','your dog','you have a dog'],'who + description = "is". So this says "you are a dog". For "your dog" put the thing first: anjing kamu.'],
+['Possessive & describing','How do you say "She is beautiful"?',['Dia cantik.','Cantik dia.','Dia adalah cantik.'],'Describing: who + adjective. No word for "is" is needed, and adalah is never used before an adjective.'],
+['Possessive & describing','How do you say "very smart"?',['pinter banget','banget pinter','pinter itu banget'],'banget (very) goes after the word it describes.'],
+['Possessive & describing','"Bali is beautiful." Which word fits best?',['Bali indah.','Bali baik.','Bali pinter.'],'indah is beautiful for places and views. cantik is for a pretty woman. baik is for people (nice) and feelings (fine).'],
+['Possessive & describing','"I\'m good." Which is correct?',['Aku baik.','Aku bagus.','Aku indah.'],'baik = good/fine for a person or how you feel. bagus = good quality of a thing (gak bagus = not good).'],
+['Possessive & describing','"He\'s a nice person." Which is correct?',['Dia orangnya baik.','Dia baik orang.','Orang dia baik.'],'orangnya = "as a person". dia + orangnya + baik.'],
+['-an (things)','makan means "to eat". What is "food"?',['makanan','makan','makanin'],'verb + -an = the thing. makan → makanan, minum → minuman, nyanyi → nyanyian.'],
+['-an (things)','"He likes drinks." Which is correct?',['Dia suka minuman.','Dia suka minum.','Dia minum suka.'],'"drinks" here is the thing, so minuman. Careful: "Dia suka minum" is also a sentence, but it means "he likes to drink".'],
+['-an (things)','"I want to drink water." Aku mau ___ air putih.',['minum','minuman','minumi'],'Here it is the action (to drink), so the verb minum, without -an.'],
+['-an (things)','tulis means "to write". What is tulisan?',['a text / writing','a writer','to be writing'],'tulis + an = the thing that is written: a text.'],
+['lagi (-ing)','"I\'m singing." Which is correct?',['Aku lagi nyanyi.','Aku nyanyi lagi.','Lagi aku nyanyi.'],'lagi right before the verb = -ing (doing it now). After the verb it means again/more: "aku nyanyi lagi" = I sing again.'],
+['lagi (-ing)','What does "Aku mau makan lagi" mean?',['I want to eat again / more.','I am eating.','I want to eat now.'],'lagi AFTER the verb = again / more. lagi BEFORE the verb = doing it now.'],
+['lagi (-ing)','"We are studying." Which is correct?',['Kita lagi belajar.','Kita belajar lagi.','Kita mau lagi belajar.'],'lagi + verb = -ing. "Kita belajar lagi" means "we study again".'],
+['lagi (-ing)','What is the textbook (formal) word for lagi (-ing)?',['sedang','sudah','sekarang'],'sedang is formal: "aku sedang makan". In daily talk people say lagi.'],
+['yang & itu','"the drink THAT I like" → minuman ___ aku suka',['yang','itu','apa'],'yang links a thing to extra information about it: minuman + yang + aku suka.'],
+['yang & itu','How do you say "that child" (pointing)?',['anak itu','anak yang','itu anak'],'itu points and goes AFTER the noun. "itu anak" means "that is a child".'],
+['yang & itu','What does "Itu anak pinter" mean?',['That is a smart kid.','That child is smart.','The child that is smart.'],'itu at the front = "that is". For "that child is smart" say: anak itu pinter.'],
+['yang & itu','Which is correct for "the food that I like"?',['makanan yang aku suka','makanan yang suka aku','makanan yang suka'],'After yang comes the block who + suka: yang aku suka, yang kamu suka, yang dia suka.'],
+['yang & itu','Pointing or explaining? "the singer that you like"',['penyanyi yang kamu suka','penyanyi itu kamu suka','penyanyi kamu yang suka'],'You explain which singer, so yang. Test: am I pointing (itu) or explaining (yang)?'],
+['Questions','"Do you want to eat?" Which is correct?',['Apa kamu mau makan?','Kamu mau makan apa?','Apa makanan kamu mau?'],'apa at the FRONT = a yes/no question (do…?). "Kamu mau makan apa?" means "What do you want to eat?"'],
+['Questions','What does "Kamu mau makan apa?" mean?',['What do you want to eat?','Do you want to eat?','Why do you want to eat?'],'apa at the BACK asks for the thing (what).'],
+['Questions','"___ kamu mau belajar Bahasa Indonesia?" (Why …?)',['Kenapa','Kapan','Karena'],'kenapa = why (question). karena = because (the answer). kapan = when.'],
+['Questions','"When do you want to go to Bali?"',['Kapan kamu mau pergi ke Bali?','Kenapa kamu mau pergi ke Bali?','Gimana kamu mau pergi ke Bali?'],'kapan = when. kenapa = why. gimana = how.'],
+['Questions','"Which singer do you like?"',['Siapa penyanyi yang kamu suka?','Apa penyanyi yang kamu suka?','Mana penyanyi kamu suka?'],'For people use siapa (who), even when English says "which singer".'],
+['Questions','"What time is it?"',['Jam berapa?','Jam apa?','Kapan jam?'],'berapa = how much / how many: the question word for numbers.'],
+['Questions','"How is your Indonesian?"',['Gimana Bahasa Indonesia kamu?','Apa Bahasa Indonesia kamu?','Siapa Bahasa Indonesia kamu?'],'gimana = how (casual; textbook: bagaimana).'],
+['Questions','"I don\'t want to." Which is correct?',['Aku gak mau.','Aku mau gak.','Gak aku mau.'],'gak (not) goes right before the word it makes negative: gak mau, gak bagus, gak ada.'],
+['Questions','"I will go to Bali tomorrow." Aku ___ pergi ke Bali besok.',['bakal','lagi','buat'],'bakal = will. lagi = doing now. buat = in order to.'],
+['di / ke / dari','"Where are you from?"',['Kamu dari mana?','Kamu di mana?','Kamu ke mana?'],'dari = from → dari mana = where from. di mana = where (at). ke mana = where to.'],
+['di / ke / dari','"Where do you want to go?"',['Kamu mau ke mana?','Kamu mau di mana?','Kamu mau dari mana?'],'Going somewhere = direction = ke (to). ke mana = where to.'],
+['di / ke / dari','"Where are you right now?"',['Kamu lagi di mana?','Kamu lagi ke mana?','Kamu lagi dari mana?'],'Being somewhere = di (in/at). di mana = where (at).'],
+['di / ke / dari','"I\'m from the Netherlands."',['Aku dari Belanda.','Aku di Belanda.','Aku ke Belanda.'],'dari = from. "Aku di Belanda" = I am in the Netherlands.'],
+['di / ke / dari','"I want to go to Japan." Which also works without pergi?',['Aku mau ke Jepang.','Aku mau di Jepang.','Aku mau dari Jepang.'],'With ke you can drop pergi: "aku mau ke Jepang" already means "I want to go to Japan".'],
+['Small words','"I go to Jogja TO meet my friend." Aku pergi ke Jogja ___ ketemu teman aku.',['buat','juga','lagi'],'buat = to / for (a purpose). Ask yourself: can I say "in order to"? Then it is buat.'],
+['Small words','"This is FOR you."',['Ini buat kamu.','Ini juga kamu.','Ini karena kamu.'],'buat is also "for" (for someone): ini buat kamu.'],
+['Small words','"I want to learn because I want to be smart." … ___ aku mau pinter.',['karena','kenapa','buat'],'karena = because. kenapa is the question (why?).'],
+['Small words','Which word means "also / too"?',['juga','buat','lagi'],'Search the English sentence: -ing → lagi, also → juga, to/for → buat.'],
+['Small words','Which word means "just / only" (I just want water)?',['cuma','juga','lagi'],'cuma (say: choo-ma) goes before mau: aku cuma mau air putih.'],
+['Spelling','How do you spell "like"?',['suka','saku','sukah'],'su-ka like su(gar). saku means pocket!'],
+['Spelling','How do you pronounce "kucing" (cat)?',['koo-ching (c = ch / tj)','koo-sing','koo-king'],'In Bahasa c always sounds like ch (Dutch tj): kucing, cantik, cinta, cuma.'],
+['Spelling','How do you spell "in order to"?',['buat','baut','buath'],'Say it: boo-at. First u, then a.'],
+['Spelling','How do you spell "family"?',['keluarga','kelurga','keluraga'],'Say the syllables: ke · lu · ar · ga.'],
+['Spelling','How do you spell "drinking water"?',['air putih','air puti','air poetih'],'putih ends with an h you barely hear. Bahasa uses u where Dutch writes oe.']
+];
+// fix it: [topic, meaning in English, wrong sentence, correct sentence, [other correct versions], explanation]
+const F=[
+['Spelling','I like nasi goreng.','Aku saku nasi goreng.','Aku suka nasi goreng.',[],'saku = pocket. "like" is su-ka.'],
+['Word order','I like nasi goreng.','Aku nasi goreng suka.','Aku suka nasi goreng.',[],'suka comes right after who, like English "I like".'],
+['Questions','Do you like nasi goreng?','Kamu apa nasi goreng suka?','Apa kamu suka nasi goreng?',['Kamu suka nasi goreng?'],'Yes/no question: apa at the front, then the normal order who + suka + what.'],
+['yang & itu','Which drink do you like?','Apa minuman kamu suka?','Apa minuman yang kamu suka?',[],'The linking word yang is missing: minuman + yang + kamu suka.'],
+['yang & itu','The drink that I like is drinking water.','Minuman yang suka air putih.','Minuman yang aku suka air putih.',[],'After yang comes who + suka. Who likes it? aku.'],
+['-an (things)','He likes drinks.','Dia suka minum.','Dia suka minuman.',[],'"drinks" is the thing: minum + an = minuman.'],
+['-an (things)','Which food do you like?','Apa makan yang kamu suka?','Apa makanan yang kamu suka?',[],'food = the thing: makan + an = makanan.'],
+['Word order','I want to eat now.','Aku mau lagi makan sekarang.','Aku mau makan sekarang.',['Sekarang aku mau makan.'],'mau (want) and lagi (doing now) do not go together. Remove lagi.'],
+['yang & itu','That child is smart.','Yang anak pinter.','Anak itu pinter.',[],'Pointing ("that child") = itu, after the noun.'],
+['Possessive & describing','her dog','dia anjing','anjing dia',[],'Thing first, owner after. "dia anjing" = she is a dog!'],
+['Spelling','Armand\'s cat','kuching Armand','kucing Armand',[],'You say koo-ching, but you write kucing: c already sounds like ch.'],
+['Word order','He can cook.','Kamu bisa masak.','Dia bisa masak.',[],'he/she = dia. kamu = you.'],
+['Word order','We can study together.','Kamu bisa belajar bareng.','Kita bisa belajar bareng.',[],'we = kita. kamu = you.'],
+['Small words','I want to go to Jogja to meet my family.','Aku mau pergi ke Jogja baut ketemu keluarga.','Aku mau pergi ke Jogja buat ketemu keluarga aku.',['Aku mau pergi ke Jogja buat ketemu keluargaku.'],'Two things: baut → buat, and "my family" = keluarga aku.'],
+['di / ke / dari','Where do you want to go?','Kamu mau di mana?','Kamu mau ke mana?',['Kamu mau pergi ke mana?'],'Going somewhere = ke (to). di = being somewhere.'],
+['di / ke / dari','Where are you from?','Kamu ke mana?','Kamu dari mana?',[],'from = dari → dari mana.'],
+['di / ke / dari','I\'m in Bali right now.','Aku lagi ke Bali sekarang.','Aku lagi di Bali sekarang.',['Sekarang aku lagi di Bali.'],'Being somewhere = di (in/at).'],
+['Questions','Do you want to eat?','Kamu mau makan apa?','Apa kamu mau makan?',['Kamu mau makan?'],'apa at the back asks "what". For a yes/no question put apa at the front (or leave it out).'],
+['Questions','I don\'t want to.','Aku mau gak.','Aku gak mau.',[],'gak goes right before the word it negates: gak mau.'],
+['Questions','Why do you want to learn Bahasa Indonesia?','Karena kamu mau belajar Bahasa Indonesia?','Kenapa kamu mau belajar Bahasa Indonesia?',[],'karena = because (answer). The question word why = kenapa.'],
+['Possessive & describing','She is beautiful.','Dia adalah cantik.','Dia cantik.',[],'No "is" before an adjective: who + adjective.'],
+['Word order','I also like chicken.','Juga aku suka ayam.','Aku juga suka ayam.',[],'juga goes right after who.'],
+['Possessive & describing','That child is very smart.','Anak itu banget pinter.','Anak itu pinter banget.',[],'banget goes after the word: pinter banget.'],
+['lagi (-ing)','I\'m drinking water.','Aku minum lagi air putih.','Aku lagi minum air putih.',[],'-ing = lagi BEFORE the verb. After the verb it means again.'],
+['Small words','I just want drinking water.','Aku mau cuma air putih.','Aku cuma mau air putih.',[],'cuma (just) goes before mau.']
+];
+// sentence topics → grammar topics (for the sentence builder)
+const SMAP={'Want, like, can':'Word order','yang (linking)':'yang & itu','Possessive & describing':'Possessive & describing','lagi (-ing)':'lagi (-ing)','apa (what / do)':'Questions','kapan (when)':'Questions','di / ke / dari mana':'di / ke / dari','Describing people':'Possessive & describing','kenapa & karena':'Questions','siapa (who)':'Questions','gimana, gak, berapa':'Questions'};
+// look-alike words added as one extra tile in the builder
+const TRAP={suka:'saku',yang:'itu',itu:'yang',minuman:'minum',minum:'minuman',makanan:'makan',makan:'makanan',di:'ke',ke:'di',dari:'di',kapan:'kenapa',kenapa:'karena',karena:'kenapa',dia:'kamu',kamu:'dia',kita:'kamu',buat:'juga',juga:'buat',lagi:'mau',bisa:'mau',siapa:'apa',gak:'mau',berapa:'apa',bakal:'lagi',baik:'bagus'};
+const PROPER=['Jogja','Bali','Jakarta','Belanda','Indonesia','Bahasa','Armand','Taylor','Swift','Jepang'];
+
+const WCATS=[...new Set(W.map(w=>w.cat))],SCATS=[...new Set(S.map(s=>s.cat))];
+const GTOPICS=['Word order','Possessive & describing','-an (things)','lagi (-ing)','yang & itu','Questions','di / ke / dari','Small words','Spelling'];
+const WDIRS=[['nl','English → Bahasa'],['id','Bahasa → English'],['mix','Mixed']];
+const SDIRS=[['f','Fill the gap'],['e','English → Bahasa'],['i','Bahasa → English'],['mix','Mixed']];
+const GDIRS=[['q','Quiz'],['x','Fix the sentence'],['b','Build the sentence'],['mix','Mixed']];
+const K='bahasa-stampen-en-v2';
+let st={p:{},dir:'nl',cats:WCATS.slice(),best:0,mode:'w',sdir:'f',scats:SCATS.slice(),gdir:'q',gcats:GTOPICS.slice()};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&typeof s.p=='object'&&s.p)st=Object.assign(st,s)}catch(e){}
+const keep=(v,list)=>{v=Array.isArray(v)?v.filter(c=>list.includes(c)):[];return v.length?v:list.slice()};
+st.cats=keep(st.cats,WCATS);st.scats=keep(st.scats,SCATS);st.gcats=keep(st.gcats,GTOPICS);
+if(!['w','s','g'].includes(st.mode))st.mode='w';
+if(!WDIRS.some(d=>d[0]==st.dir))st.dir='nl';
+if(!SDIRS.some(d=>d[0]==st.sdir))st.sdir='f';
+if(!GDIRS.some(d=>d[0]==st.gdir))st.gdir='q';
+if(typeof st.best!='number')st.best=0;
+if(!st.en){for(const k in st.p)if(k.startsWith('id:'))delete st.p[k];st.en=1}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+let turn=0,combo=0,cur=null,phase='ask',seen={},prevK=null,again=[],timer=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
+const lvl=k=>st.p[k]||0;
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dots=s=>'●'.repeat(s)+'○'.repeat(3-s);
+
+function mk(){ // all cards in the current selection
+  const r=[];
+  if(st.mode=='w'){
+    const ds=st.dir=='mix'?['nl','id']:[st.dir];
+    for(const w of W)if(st.cats.includes(w.cat))for(const d of ds)r.push({k:d+':'+w.id,t:'w',d,w});
+  }else if(st.mode=='s'){
+    const ds=st.sdir=='mix'?['f','e','i']:[st.sdir];
+    S.forEach((s,n)=>{if(st.scats.includes(s.cat))for(const d of ds)r.push({k:'s'+d+':'+n,t:'s',d,s})});
+  }else{
+    const ds=st.gdir=='mix'?['q','x','b']:[st.gdir];
+    if(ds.includes('q'))Q.forEach((q,n)=>{if(st.gcats.includes(q[0]))r.push({k:'gq:'+n,t:'gq',q})});
+    if(ds.includes('x'))F.forEach((f,n)=>{if(st.gcats.includes(f[0]))r.push({k:'gx:'+n,t:'gx',f})});
+    if(ds.includes('b'))S.forEach((s,n)=>{if(st.gcats.includes(SMAP[s.cat]))r.push({k:'gb:'+n,t:'gb',s})});
+  }
+  return r;
+}
+function info(x){
+  if(x.t=='w'){const w=x.w;return x.d=='nl'
+    ?{kind:'text',lab:'How do you say in Bahasa:',p:esc(w.en),ans:[w.id,...w.alt],show:w.id,cat:w.cat,tip:w.tip,g:w.id}
+    :{kind:'text',lab:'What does this mean in English:',p:esc(w.id),ans:w.acc,show:w.en,cat:w.cat,tip:w.tip,g:w.id+' →'}}
+  if(x.t=='s'){const s=x.s;
+    if(x.d=='f')return{kind:'text',lab:'Fill in the missing word:',hint:s.en,p:esc(s.id).replace(new RegExp('\\b'+rx(esc(s.b))+'\\b','i'),'<u>&nbsp;?&nbsp;</u>'),ans:[s.b],show:s.b,full:s.id,cat:s.cat,tip:s.tip,long:true,g:'▢ '+s.id};
+    if(x.d=='e')return{kind:'text',lab:'Translate to Bahasa:',p:esc(s.en),ans:[s.id,...s.alt],show:s.id,cat:s.cat,tip:s.tip,long:true,self:true,g:'EN→ '+s.id};
+    return{kind:'text',lab:'Translate to English:',p:esc(s.id),ans:[s.en,...s.enAlt],show:s.en,cat:s.cat,tip:s.tip,long:true,self:true,g:'→EN '+s.id}}
+  if(x.t=='gq'){const q=x.q;return{kind:'mc',lab:'Choose the correct answer:',p:esc(q[1]),opts:q[2],why:q[3],cat:q[0],long:true,g:'? '+q[1]}}
+  if(x.t=='gx'){const f=x.f;return{kind:'text',lab:'Fix this sentence:',hint:'Meaning: '+f[1],p:esc(f[2]),wrongS:true,pre:f[2],ans:[f[3],...f[4]],show:f[3],cat:f[0],tip:f[5],long:true,self:true,g:'✎ '+f[2]}}
+  const s=x.s;return{kind:'build',lab:'Put the words in the right order:',p:esc(s.en),ans:[s.id,...s.alt],show:s.id,cat:SMAP[s.cat],tip:s.tip,long:true,g:'⇄ '+s.id};
+}
+function pick(){
+  const all=mk(),open=all.filter(x=>lvl(x.k)<3);
+  if(!open.length)return null;
+  const due=again.find(a=>a.due<=turn&&a.k!==prevK&&open.some(x=>x.k==a.k));
+  if(due){again=again.filter(a=>a!==due);return open.find(x=>x.k==due.k)}
+  const gap=Math.min(4,open.length-1);
+  let c=open.filter(x=>!(x.k in seen)||turn-seen[x.k]>gap);
+  if(c.length>1)c=c.filter(x=>x.k!==prevK);
+  if(!c.length)c=open;
+  let tot=0;const wt=c.map(x=>{const v=4-lvl(x.k);tot+=v;return v});
+  let r=Math.random()*tot;for(let i=0;i<c.length;i++){r-=wt[i];if(r<=0)return c[i]}
+  return c[c.length-1];
+}
+function stats(){
+  const all=mk(),m=all.filter(x=>lvl(x.k)>=3).length;
+  $('sM').textContent=m;$('sT').textContent=all.length;$('sC').textContent=combo;$('sB').textContent=st.best;
+  $('bar').style.width=(all.length?m/all.length*100:0)+'%';
+  $('grid').innerHTML=all.map(x=>{const s=Math.min(3,lvl(x.k)),g=esc(info(x).g);return `<div class="w${s>=3?' m':''}" title="${g}"><span>${g}</span><span>${dots(s)}</span></div>`}).join('');
+}
+function anim(ok){const c=$('card'),n=ok?'pop':'shake';c.classList.remove('pop','shake');void c.offsetWidth;c.classList.add(n)}
+function score(ok){
+  const k=cur.k;cur.was={l:lvl(k),c:combo};
+  again=again.filter(a=>a.k!==k);
+  if(ok){st.p[k]=lvl(k)+1;combo++;if(combo>st.best)st.best=combo}
+  else{st.p[k]=0;combo=0;again.push({k,due:turn+4})}
+  save();anim(ok);stats();
+}
+function next(){clearTimeout(timer);if(!cur)return;seen[cur.k]=turn++;prevK=cur.k;ask()}
+function okMsg(extra){return `<span class="ok">Betul! Correct ✓</span>${lvl(cur.k)>=3?' <span class="ok">Learned! 🎉</span>':''}${extra||''}`}
+function nextBtn(){const b=document.createElement('button');b.type='button';b.textContent='Next →';b.id='nx';b.addEventListener('click',next);$('acts').innerHTML='';$('acts').appendChild(b);b.focus()}
+
+function ask(){
+  clearTimeout(timer);cur=pick();phase='ask';const c=$('card');
+  if(!cur){c.innerHTML=`<div class="done"><p>Semua hafal! 🎉</p><div>Everything in this selection is learned. Pick another exercise or more topics.</div></div>`;stats();return}
+  const I=info(cur),s=lvl(cur.k);cur.I=I;
+  let body='';
+  if(I.kind=='text')body=`<form class="row" id="f"><input type="text" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"><button>Check</button></form>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="row" id="acts"><button type="button" class="ghost" id="skip">I don't know</button></div>`;
+  if(I.kind=='mc'){cur.order=shuffle(I.opts.map((_,i)=>i));
+    body=`<div class="opts" id="opts">${cur.order.map((o,n)=>`<button type="button" class="opt" data-i="${o}"><b>${n+1}</b><span>${esc(I.opts[o])}</span></button>`).join('')}</div>
+    <div class="fb" id="fb" aria-live="polite"></div><div class="row" id="acts"></div>`}
+  if(I.kind=='build'){setupTiles(cur);
+    body=`<div class="line" id="line" aria-label="Your sentence"></div><div class="tiles" id="pool"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="row" id="acts"><button type="button" id="chk">Check</button><button type="button" class="ghost" id="clr">Clear</button><button type="button" class="ghost" id="skip">I don't know</button></div>`}
+  c.innerHTML=`<div class="meta"><span>${esc(I.cat)}</span><span class="dots" aria-label="${s} of 3">${dots(s)}</span></div>
+  <div class="dir">${I.lab}</div>${I.hint?`<p class="hint">${esc(I.hint)}</p>`:''}
+  <p class="prompt${I.long?' s':''}${I.wrongS?' wr':''}">${I.p}</p>${body}`;
+  if(I.kind=='text'){
+    $('f').addEventListener('submit',e=>{e.preventDefault();check()});
+    $('skip').addEventListener('click',()=>{if(phase=='ask'||phase=='near')wrongText('')});
+    const i=$('in');if(I.pre)i.value=I.pre;i.focus();
+  }
+  if(I.kind=='mc')$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.i)});
+  if(I.kind=='build'){
+    $('line').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||phase=='done')return;cur.used.splice(+b.dataset.n,1);drawTiles()});
+    $('pool').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||phase=='done')return;cur.used.push(+b.dataset.i);drawTiles()});
+    $('chk').addEventListener('click',checkBuild);
+    $('clr').addEventListener('click',()=>{if(phase=='done')return;cur.used=[];drawTiles()});
+    $('skip').addEventListener('click',()=>{if(phase=='ask')failBuild()});
+    drawTiles();
+  }
+  stats();
+}
+
+/* ---- typed answers ---- */
+function wrongText(v){
+  const I=cur.I;score(false);phase='fix';
+  $('fb').innerHTML=`<span class="bad">${v?'Not quite.':'No problem.'}</span> It is: <span class="ans">${esc(I.show)}</span>${I.full?`<span class="tip">${esc(I.full)}</span>`:''}${I.tip?`<span class="tip">💡 ${esc(I.tip)}</span>`:''}<span class="tip" id="fx">Type the correct answer once to continue. It comes back after 3 cards.</span>`;
+  const a=$('acts');a.innerHTML='';
+  if(I.self&&v){const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='My answer was also right';
+    b.addEventListener('click',()=>{if(phase!='fix')return;const k=cur.k;st.p[k]=cur.was.l+1;combo=cur.was.c+1;if(combo>st.best)st.best=combo;again=again.filter(x=>x.k!==k);save();stats();
+      phase='done';$('in').disabled=true;$('fb').innerHTML=okMsg('<span class="tip">Counted. Compare your answer with the version above to learn the common way.</span>');timer=setTimeout(next,1600)});a.appendChild(b)}
+  const i=$('in');i.value='';i.focus();
+}
+function check(){
+  if(phase=='done')return;
+  const i=$('in'),v=norm(i.value);if(!v)return;
+  const I=cur.I,ok=I.ans.map(norm);
+  if(phase=='fix'){
+    if(ok.includes(v)){phase='done';next()}
+    else{$('fx').textContent='Not exactly. Type: '+I.show;i.select()}
+    return;
+  }
+  if(ok.includes(v)){
+    score(true);phase='done';i.disabled=true;
+    $('fb').innerHTML=okMsg(I.full&&cur.d=='f'?`<span class="tip">${esc(I.full)}</span>`:'');
+    $('acts').innerHTML='';timer=setTimeout(next,I.long?1400:650);return;
+  }
+  const tol=I.long&&cur.d!='f'?2:1;
+  if(phase=='ask'&&!(I.pre&&v==norm(I.pre))&&ok.some(a=>a.length>=4&&lev(a,v)<=tol)){
+    phase='near';$('fb').innerHTML=`<span class="bad">Almost!</span> Check the spelling and try once more.`;i.select();return;
+  }
+  if(I.pre&&v==norm(I.pre)&&phase=='ask'){$('fb').innerHTML=`<span class="bad">That is still the wrong sentence.</span> Change something, or press "I don't know".`;i.select();return}
+  wrongText(v);
+}
+
+/* ---- multiple choice ---- */
+function choose(i){
+  if(phase!='ask'||!cur||cur.I.kind!='mc')return;
+  const I=cur.I,ok=i===0;phase='done';score(ok);
+  for(const b of document.querySelectorAll('.opt')){const n=+b.dataset.i;b.disabled=true;if(n===0)b.classList.add('good');else if(n===i)b.classList.add('no')}
+  $('fb').innerHTML=(ok?okMsg():`<span class="bad">Not quite.</span> The answer is: <span class="ans">${esc(I.opts[0])}</span>`)+`<span class="why">💡 ${esc(I.why)}</span>`;
+  nextBtn();
+}
+document.addEventListener('keydown',e=>{
+  if(!cur||!cur.I||cur.I.kind!='mc'||phase!='ask'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const n=parseInt(e.key,10);if(n>=1&&n<=cur.order.length){e.preventDefault();choose(cur.order[n-1])}
+});
+
+/* ---- sentence builder ---- */
+function setupTiles(x){
+  const words=x.s.id.replace(/[?.!,]/g,'').split(/\s+/).filter(Boolean).map(w=>PROPER.includes(w)?w:w.toLowerCase());
+  const lw=words.map(w=>w.toLowerCase());
+  for(const w of shuffle(lw)){const t=TRAP[w];if(t&&!lw.includes(t)){words.push(t);break}}
+  let order;for(let n=0;n<12;n++){order=shuffle(words.map((_,i)=>i));if(order.some((v,i)=>v!==i))break}
+  x.tiles=order.map(i=>words[i]);x.used=[];
+}
+function drawTiles(){
+  $('line').innerHTML=cur.used.map((t,n)=>`<button type="button" class="tile" data-n="${n}">${esc(cur.tiles[t])}</button>`).join('');
+  $('pool').innerHTML=cur.tiles.map((w,i)=>cur.used.includes(i)?'':`<button type="button" class="tile" data-i="${i}">${esc(w)}</button>`).join('');
+}
+function failBuild(){
+  const I=cur.I;score(false);phase='fix';cur.used=[];drawTiles();
+  $('fb').innerHTML=`<span class="bad">Not quite.</span> It is: <span class="ans">${esc(I.show)}</span>${I.tip?`<span class="tip">💡 ${esc(I.tip)}</span>`:''}<span class="tip" id="fx">Build it once the right way to continue.</span>`;
+}
+function checkBuild(){
+  if(phase=='done'||!cur.used.length)return;
+  const v=norm(cur.used.map(i=>cur.tiles[i]).join(' ')),ok=cur.I.ans.map(norm).includes(v);
+  if(phase=='fix'){if(ok){phase='done';next()}else{$('fx').textContent='Not yet. Look at the sentence above and try again.';cur.used=[];drawTiles()}return}
+  if(ok){score(true);phase='done';$('fb').innerHTML=okMsg();$('acts').innerHTML='';timer=setTimeout(next,1400)}
+  else failBuild();
+}
+
+/* ---- controls ---- */
+function chips(){
+  for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-pressed',String(b.dataset.m==st.mode));
+  const m=st.mode,D=m=='w'?WDIRS:m=='s'?SDIRS:GDIRS,cd=m=='w'?st.dir:m=='s'?st.sdir:st.gdir,C=m=='w'?WCATS:m=='s'?SCATS:GTOPICS,sel=m=='w'?st.cats:m=='s'?st.scats:st.gcats;
+  $('h1').textContent=m=='w'?'Direction':'Exercise';$('h2').textContent=m=='w'?'Which words':'Which topics';
+  $('dirs').innerHTML=D.map(([k,l])=>`<button type="button" class="chip" data-d="${k}" aria-pressed="${cd==k}">${l}</button>`).join('');
+  $('cats').innerHTML=`<button type="button" class="chip" data-c="*" aria-pressed="${sel.length==C.length}">All</button>`+C.map(c=>`<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${sel.length<C.length&&sel.includes(c)}">${esc(c)}</button>`).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mode=b.dataset.m;save();chips();ask()});
+$('dirs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d;if(st.mode=='w')st.dir=d;else if(st.mode=='s')st.sdir=d;else st.gdir=d;save();chips();ask()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,m=st.mode,C=m=='w'?WCATS:m=='s'?SCATS:GTOPICS;let sel=m=='w'?st.cats:m=='s'?st.scats:st.gcats;
+  if(c=='*')sel=C.slice();else if(sel.length==C.length)sel=[c];else if(sel.includes(c)){if(sel.length>1)sel=sel.filter(x=>x!=c)}else sel=sel.concat(c);
+  if(m=='w')st.cats=sel;else if(m=='s')st.scats=sel;else st.gcats=sel;save();chips();ask()});
+let armed=false,armT=0;
+$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=true;b.textContent='Are you sure? Click again';armT=setTimeout(()=>{armed=false;b.textContent='Reset progress'},3000);return}
+  clearTimeout(armT);st.p={};st.best=0;combo=0;seen={};again=[];save();armed=false;b.textContent='Reset progress';ask()});
+chips();ask();
+}
+</script>
+</body>
+</html>

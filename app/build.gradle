@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+// Every build gets a higher number, so Android accepts it as an update.
+def build = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+def keyFile = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'nl.almondboy.bahasadrill'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'nl.almondboy.bahasadrill'
+        minSdk 29
+        targetSdk 34
+        versionCode build
+        versionName "1.${build}"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        if (keyFile) {
+            // The key itself is the secret (SIGNING_KEY); this password only satisfies the file format.
+            release {
+                storeFile file(keyFile)
+                storePassword 'bahasa-drill'
+                keyAlias 'bahasa'
+                keyPassword 'bahasa-drill'
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile) signingConfig signingConfigs.release
+        }
+    }
+}
