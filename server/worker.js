@@ -24,7 +24,7 @@ export default {
     try {
       if (req.method === 'GET') return out(path === '/key' ? await ask('#index', '/key', {}) : json({ ok: true, app: 'Bahasa Drill' }));
       if (req.method !== 'POST') return out(fail('method', 405));
-      const text = await req.text(); if (text.length > 4000) return out(fail('too big', 413));
+      const text = await req.text(); if (text.length > (path === '/progress' ? 160000 : 4000)) return out(fail('too big', 413));
       let b; try { b = JSON.parse(text) } catch { return out(fail('json')) }
       if (!b || typeof b !== 'object') return out(fail('json'));
       if (path === '/create') {
@@ -34,7 +34,7 @@ export default {
         return out(await ask(code, '/create', { code, name: b.name }));
       }
       const code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (code.length !== 8 || !['/join', '/sync', '/news', '/push', '/leave'].includes(path)) return out(fail('not found', 404));
+      if (code.length !== 8 || !['/join', '/sync', '/news', '/push', '/leave', '/progress'].includes(path)) return out(fail('not found', 404));
       return out(await ask(code, path, b));
     } catch (e) { console.error(e); return out(fail('server', 500)) }
   }
@@ -66,7 +66,16 @@ export class Crew {
     }
     const h = await hash(String(b.token || '')), id = Object.keys(g.players).find(k => g.players[k].tokens.includes(h)), p = g.players[id];
     if (!p) return fail('You are no longer in this crew.', 403);
+    if (path === '/progress') {
+      // One saved journey per player. v counts the versions: whoever is behind gets the newest one first and merges.
+      const key = 'progress:' + id, now = await this.s.get(key) || { v: 0, data: null };
+      if (b.v !== now.v) return json(now);
+      if (!b.data) return json({ v: now.v });
+      if (typeof b.data !== 'object' || Array.isArray(b.data)) return fail('data');
+      await this.s.put(key, { v: now.v + 1, data: b.data }); return json({ v: now.v + 1 });
+    }
     if (path === '/leave') {
+      await this.s.delete('progress:' + id);
       delete g.players[id]; if (Object.keys(g.players).length) await this.s.put('g', g); else await this.s.deleteAll();
       return json({ left: true });
     }
@@ -97,7 +106,7 @@ export class Crew {
   async add(g, name, p) {
     const token = b64(new Uint8Array(rnd(24))), h = await hash(token);
     let id = p && Object.keys(g.players).find(k => g.players[k] === p);
-    if (p) p.tokens = [...p.tokens, h].slice(-5);
+    if (p) { p.tokens = [...p.tokens, h].slice(-5); const jobs = this.tell(p, 'Your name was just added on another device.'); if (jobs.length) this.ctx.waitUntil(this.deliver(jobs)) }
     else { id = b64(new Uint8Array(rnd(6))); g.players[id] = { name, tokens: [h], score: { lessons: 0, words: 0, sentences: 0, grammar: 0, points: 0 }, week: week(), base: 0, fresh: true, seen: Date.now(), news: [], subs: [], day: 0, sent: 0 };
       for (const k in g.players) if (k !== id) this.tell(g.players[k], `${name} joined your crew. Selamat datang!`) }
     await this.s.put('g', g);

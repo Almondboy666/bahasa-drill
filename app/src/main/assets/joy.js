@@ -37,6 +37,7 @@ let tt=0;function toast(a,b,big){
   let t=$('praise');if(!t){t=document.createElement('div');t.id='praise';t.setAttribute('role','status');document.body.append(t)}
   t.className=big?'big':'';t.innerHTML='<b lang="id"></b><span></span>';t.firstChild.textContent=a;t.lastChild.textContent=b;void t.offsetWidth;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),big?2400:1300);
 }
+(window.Save=window.Save||{}).joy={get:()=>j,set(x){Object.assign(j,x);j.rank=Math.max(j.rank,rankOf(j.total));save();dispatchEvent(new Event('joy'))}};
 let run=0;
 const Joy=window.Joy={
   get mute(){return j.mute},toggle(){j.mute=!j.mute;save();if(!j.mute)Joy.tap();return j.mute},

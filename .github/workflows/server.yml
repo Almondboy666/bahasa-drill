@@ -42,5 +42,7 @@ jobs:
           a=$(post /create '{"name":"Test"}'); c=$(echo "$a" | jq -r .code); t=$(echo "$a" | jq -r .token)
           me="\"code\":\"$c\",\"token\":\"$t\""
           post /sync "{$me,\"score\":{\"points\":55}}" | jq -e '.players[0].points==55'
+          post /progress "{$me,\"v\":0,\"data\":{\"done\":{\"su1\":90}}}" | jq -e '.v==1'
+          post /progress "{$me,\"v\":0}" | jq -e '.data.done.su1==90'
           curl -sf "$URL/key" | jq -e '.key|length==87'
           post /leave "{$me}" | jq -e .left

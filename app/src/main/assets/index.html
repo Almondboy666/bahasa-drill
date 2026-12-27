@@ -590,6 +590,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!
 let armed=false,armT=0;
 $('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=true;b.textContent='Are you sure? Click again';armT=setTimeout(()=>{armed=false;b.textContent='Reset progress'},3000);return}
   clearTimeout(armT);st.p={};st.best=0;combo=0;seen={};again=[];save();armed=false;b.textContent='Reset progress';ask()});
+(window.Save=window.Save||{}).practice={get:()=>st,set(x){st.p=x.p;st.best=x.best;save();stats()}};
 chips();ask();
 }
 </script>
@@ -604,6 +605,7 @@ chips();ask();
 <script src="data/sulawesi.js"></script>
 <script src="data/maluku.js"></script>
 <script src="data/papua.js"></script>
+<script src="sync.js"></script>
 <script src="crew.js"></script>
 <script src="journey.js"></script>
 </body>

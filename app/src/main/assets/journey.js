@@ -63,6 +63,16 @@ function show(v){
   hero(v);$('sub').textContent=SUB[v];({journey:drawJourney,timeline:drawTime,logbook:drawLog,crew:()=>window.Crew&&Crew.draw()}[v]||(()=>{}))();scrollTo(0,0);
 }
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
+/* progress from another device comes in here (sync.js) */
+const LESSONS=new Set(ST.flatMap(S=>[...S.lessons.map(l=>l.id),testId(S)])),WORDSET=new Set(ALL.flatMap(l=>l.words).map(w=>w[0])),STOPIDS=new Set(ST.map(S=>S.id));
+(window.Save=window.Save||{}).journey={get:()=>st,know:{lesson:k=>LESSONS.has(k),word:k=>WORDSET.has(k),stop:k=>STOPIDS.has(k),card:k=>!!(PH[k]&&PH[k].card)},
+  set(x){
+    const was=furthest();A(st,x);const now=furthest();if(now>was&&sel==was)sel=st.stop=now;save();if(run)return;   // never disturb a lesson
+    const t=$('lt'),typing=t&&document.activeElement==t;
+    if(st.view=='logbook'&&typing){const v=st.log[t.dataset.s]||'';if(t.value!=v)t.value=v}
+    else if(st.view=='journey'){const m=$('mapbox').scrollLeft;drawJourney();$('mapbox').scrollLeft=m}
+    else ({timeline:drawTime,logbook:drawLog}[st.view]||(()=>{}))();
+  }};
 
 /* ---- map: NASA satellite picture, 94 to 142 east and 8 north to 12 south ---- */
 const MW=1200,MH=500,px=(lo,la)=>[(lo-94)/48*MW,(8-la)/20*MH];
@@ -219,7 +229,7 @@ function drawLog(){
   const ready=ST.filter(S=>lessonNo(S)>=S.lessons.length);
   if(!ready.length){const f=ST[0];$('log').innerHTML=`<h2>Your logbook</h2><p>After the six lessons on ${esc(f.name)} you write your first letter in Bahasa here. You have done ${lessonNo(f)} of 6.</p><div class="foot2"><button type="button" id="lj">Go to the journey</button></div>`;$('lj').onclick=()=>show('journey');return}
   const S=ready.find(x=>x.id==logSel)||ready[ready.length-1],g=S.logbook,min=g.min||15;logSel=S.id;
-  $('log').innerHTML=`${ready.length>1?`<div class="chips" id="lsel">${ready.map(x=>`<button type="button" class="chip" data-s="${x.id}" aria-pressed="${x==S}">${esc(x.name)}</button>`).join('')}</div>`:''}<h2>${esc(S.name)}: your letter</h2><p>${esc(g.prompt)}</p><textarea id="lt" lang="id" spellcheck="false" aria-label="Your letter">${esc(st.log[S.id]||'')}</textarea><ul class="need" id="ln"></ul><div class="foot2"><button type="button" id="lcopy">Copy for my teacher</button></div><p class="note" id="lmsg" aria-live="polite">Saved on this device while you type. The list checks whether something is there, not whether it is correct: ask your teacher for that.</p><details class="deep" style="margin-top:14px"><summary>Show an example letter</summary><p lang="id">${esc(g.model)}</p><p class="note">${esc(g.modelEn)}</p></details>`;
+  $('log').innerHTML=`${ready.length>1?`<div class="chips" id="lsel">${ready.map(x=>`<button type="button" class="chip" data-s="${x.id}" aria-pressed="${x==S}">${esc(x.name)}</button>`).join('')}</div>`:''}<h2>${esc(S.name)}: your letter</h2><p>${esc(g.prompt)}</p><textarea id="lt" data-s="${S.id}" lang="id" spellcheck="false" aria-label="Your letter">${esc(st.log[S.id]||'')}</textarea><ul class="need" id="ln"></ul><div class="foot2"><button type="button" id="lcopy">Copy for my teacher</button></div><p class="note" id="lmsg" aria-live="polite">Saved on this device while you type. The list checks whether something is there, not whether it is correct: ask your teacher for that.</p><details class="deep" style="margin-top:14px"><summary>Show an example letter</summary><p lang="id">${esc(g.model)}</p><p class="note">${esc(g.modelEn)}</p></details>`;
   if($('lsel'))$('lsel').onclick=e=>{const b=e.target.closest('[data-s]');if(b){logSel=b.dataset.s;drawLog()}};
   let had=0;const t=$('lt'),chk=()=>{const v=norm(t.value),n=v?v.split(' ').length:0,L=[...g.need.map(([l,r])=>[l,new RegExp('\\b('+r+')\\b').test(v)]),[`At least ${min} words (now ${n})`,n>=min]],y=L.filter(x=>x[1]).length;$('ln').innerHTML=L.map(([l,o])=>`<li class="${o?'y':''}">${esc(l)}</li>`).join('');return[y,L.length]};had=chk()[0];
   t.addEventListener('input',()=>{st.log[S.id]=t.value;save();const [y,all]=chk();if(y>had){if(y==all){J.fanfare();J.petals(40);J.toast('Suratmu selesai!','Your letter is complete',true)}else J.bar(Math.min(9,y+2))}had=y});

@@ -1,7 +1,7 @@
 // Offline support: use the newest page when online, the saved copy otherwise.
 const CACHE = 'bahasa-__VERSION__';
 const PICS = 'bahasa-photos-1';
-const FILES = ['./', 'journey.css', 'journey.js', 'crew.js', 'joy.js', 'photos/photos.js', 'photos/map.webp', 'photos/boat.webp', 'photos/bromo.webp',
+const FILES = ['./', 'journey.css', 'journey.js', 'crew.js', 'sync.js', 'joy.js', 'photos/photos.js', 'photos/map.webp', 'photos/boat.webp', 'photos/bromo.webp',
   ...['sumatra', 'jakarta', 'yogyakarta', 'surabaya', 'bali', 'lombok', 'kalimantan', 'sulawesi', 'maluku', 'papua'].map(s => `data/${s}.js`), 'fonts/baloo2.ttf', 'fonts/nunito.ttf', 'manifest.webmanifest', 'icons/192.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(/\.(js|css)$/.test(f) ? f + '?v=__VERSION__' : f, { cache: 'reload' })))).then(() => self.skipWaiting())));

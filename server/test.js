@@ -6,7 +6,7 @@ import { encrypt, unb64, b64 } from './push.js';
 export function fakeEnv() {
   const all = new Map(), env = {};
   env.CREW = { idFromName: n => n, get: n => {
-    if (!all.has(n)) { const m = new Map(), wait = []; all.set(n, new Crew({ wait, waitUntil: p => wait.push(p), storage: { get: async k => structuredClone(m.get(k)), put: async (k, v) => void m.set(k, structuredClone(v)), deleteAll: async () => m.clear() } }, env)) }
+    if (!all.has(n)) { const m = new Map(), wait = []; all.set(n, new Crew({ wait, waitUntil: p => wait.push(p), storage: { get: async k => structuredClone(m.get(k)), put: async (k, v) => void m.set(k, structuredClone(v)), delete: async k => void m.delete(k), deleteAll: async () => m.clear() } }, env)) }
     return { fetch: (u, i) => all.get(n).fetch(new Request(u, i)) } } };
   env.all = all; return env;
 }
@@ -30,7 +30,7 @@ if (process.argv[2] === 'serve') {
   const t = await call('/join', { code: a.code.toLowerCase(), name: 'armand' }); assert.equal(t.s, 409); assert.equal(t.taken, 'Armand');
   const a2 = await call('/join', { code: a.code, name: 'Armand', mine: true }); assert.equal(a2.s, 200); assert.equal(a2.players.length, 1);
   const c = await call('/join', { code: a.code, name: ' Ci<b>ndy\n ' }); assert.equal(c.players.length, 2); assert.equal(c.players.find(p => p.me).name, 'Cibndy');
-  assert.match((await call('/news', { code: a.code, token: a.token })).news[0].msg, /joined/);
+  assert.match((await call('/news', { code: a.code, token: a.token })).news.map(n => n.msg).join(), /another device.*joined/);
   const A = { code: a.code, token: a.token }, C = { code: a.code, token: c.token };
   let r = await call('/sync', { ...C, score: { points: 100, words: 20 } }); assert.equal(r.players[0].points, 100); assert.equal(r.players[0].week, 0, 'known before joining');
   const kp = await crypto.subtle.generateKey(P, true, ['deriveBits']), p256dh = b64(await crypto.subtle.exportKey('raw', kp.publicKey));
@@ -46,6 +46,14 @@ if (process.argv[2] === 'serve') {
   r = await call('/sync', { ...A, score: { points: 10 } }); assert.equal(r.players[0].points, 150, 'never goes down');
   for (let i = 0; i < 6; i++) { await call('/sync', { ...A, score: { points: 200 + i }, did: 'x' }) } assert.equal((await call('/news', C)).news.length, 3, 'three a day');
   assert.equal((await call('/sync', { ...A, token: 'nope' })).s, 403); assert.equal((await call('/sync', 'x{')).s, 400); assert.equal((await call('/sync', 'null')).s, 400);
+  // progress: versions, only your own, gone after leaving
+  assert.deepEqual(await call('/progress', { ...A, v: 0 }), { s: 200, v: 0 });
+  assert.equal((await call('/progress', { ...A, v: 0, data: { done: { su1: 90 } } })).v, 1);
+  r = await call('/progress', { code: a.code, token: a2.token, v: 0, data: { done: { su2: 80 } } }); assert.equal(r.v, 1); assert.equal(r.data.done.su1, 90, 'the second device gets the first copy, nothing overwritten');
+  assert.equal((await call('/progress', { code: a.code, token: a2.token, v: 1, data: { done: { su1: 90, su2: 80 } } })).v, 2);
+  assert.equal((await call('/progress', { ...C, v: 5 })).data, null, 'Cindy never sees it'); assert.equal((await call('/progress', { ...C, token: 'x', v: 0 })).s, 403);
+  assert.equal((await call('/progress', { ...A, v: 2, data: [] })).s, 400); assert.equal((await call('/progress', { ...A, v: 2, data: { x: 'y'.repeat(170000) } })).s, 413);
+  await call('/progress', { ...C, v: 0, data: { done: {} } });
   await call('/leave', C); r = await call('/sync', A); assert.equal(r.players.length, 1); await call('/leave', A); assert.equal((await call('/sync', A)).s, 404);
   let last; for (let i = 0; i < 25; i++) last = await call('/create', { name: 'z' }); assert.equal(last.s, 429, 'daily limit');
   globalThis.fetch = real; console.log('server tests passed');
