@@ -1,0 +1,708 @@
+{
+ "photos": {
+  "bromo": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Mount_Bromo_at_sunrise%2C_showing_its_volcanoes_and_Mount_Semeru_%28background%29.jpg/500px-Mount_Bromo_at_sunrise%2C_showing_its_volcanoes_and_Mount_Semeru_%28background%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Mount_Bromo_at_sunrise%2C_showing_its_volcanoes_and_Mount_Semeru_%28background%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2272
+  },
+  "cliff": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Bergelut_dengan_asap_nan_beracun.jpg/500px-Bergelut_dengan_asap_nan_beracun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Bergelut_dengan_asap_nan_beracun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1656
+  },
+  "ijen": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Kawah-Ijen_Indonesia_Ijen-Sulfur-Miner-01.jpg/500px-Kawah-Ijen_Indonesia_Ijen-Sulfur-Miner-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Kawah-Ijen_Indonesia_Ijen-Sulfur-Miner-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4787
+  },
+  "borobudur": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-12.jpg/500px-Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5756
+  },
+  "relief": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/032_Avadana_Level_1%2C_Ship_and_Crew.jpg/500px-032_Avadana_Level_1%2C_Ship_and_Crew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/032_Avadana_Level_1%2C_Ship_and_Crew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3264
+  },
+  "prambanan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg/500px-Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5703
+  },
+  "merapi": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Cahaya_Pertama_Menyinari_Puncak.jpg/500px-Cahaya_Pertama_Menyinari_Puncak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Cahaya_Pertama_Menyinari_Puncak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5184
+  },
+  "cave": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jomblang_Cave_-_Indonesia_04.jpg/500px-Jomblang_Cave_-_Indonesia_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Jomblang_Cave_-_Indonesia_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4478,
+   "crop": [
+    0,
+    0,
+    1,
+    0.75
+   ]
+  },
+  "waterfall": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Air_rerjun_Tumpak_Sewu.jpg/500px-Air_rerjun_Tumpak_Sewu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Air_rerjun_Tumpak_Sewu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3828
+  },
+  "rice": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/500px-Rice_terraces%2C_Bali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Rice_terraces%2C_Bali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4032
+  },
+  "farmer": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Indonesia_Farmer-on-a-bicycle-01.jpg/500px-Indonesia_Farmer-on-a-bicycle-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Indonesia_Farmer-on-a-bicycle-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5449
+  },
+  "seedlings": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Gianyar-Regency_Bali_Indonesia_A-rice-farmer-working-in-his-paddy-01.jpg/500px-Gianyar-Regency_Bali_Indonesia_A-rice-farmer-working-in-his-paddy-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Gianyar-Regency_Bali_Indonesia_A-rice-farmer-working-in-his-paddy-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3516
+  },
+  "bratan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg/500px-Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5097
+  },
+  "besakih": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Besakih_Bali_Indonesia_Pura-Besakih-02.jpg/500px-Besakih_Bali_Indonesia_Pura-Besakih-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Besakih_Bali_Indonesia_Pura-Besakih-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5760
+  },
+  "kecak": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Kecak_Dance_Indonesia_1.jpg/500px-Kecak_Dance_Indonesia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kecak_Dance_Indonesia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6016
+  },
+  "pendet": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/17_Years_of_Sekar_Jepun_2014-11-01_36.jpg/500px-17_Years_of_Sekar_Jepun_2014-11-01_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/17_Years_of_Sekar_Jepun_2014-11-01_36.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3572
+  },
+  "birddance": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/17_Years_of_Sekar_Jepun_2014-11-01_05.jpg/500px-17_Years_of_Sekar_Jepun_2014-11-01_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/17_Years_of_Sekar_Jepun_2014-11-01_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3712
+  },
+  "legong": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Legong_Dance_Indonesia_2.jpg/500px-Legong_Dance_Indonesia_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Legong_Dance_Indonesia_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5008
+  },
+  "flowers": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Indonesian_traditional_dancers_perform%2C_2007.jpg/500px-Indonesian_traditional_dancers_perform%2C_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Indonesian_traditional_dancers_perform%2C_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2880
+  },
+  "offering": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Balinese_girl_with_offering.jpg/500px-Balinese_girl_with_offering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Balinese_girl_with_offering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4752
+  },
+  "canang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Offerings_for_prayers_in_Bali_Hinduism.jpg/500px-Offerings_for_prayers_in_Bali_Hinduism.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Offerings_for_prayers_in_Bali_Hinduism.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4288
+  },
+  "offerings": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/TRADITIONAL_MARKET.jpg/500px-TRADITIONAL_MARKET.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/TRADITIONAL_MARKET.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4118
+  },
+  "fruit": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Ubud_Bali_Indonesia_Pura-Dalem-Puri-01.jpg/500px-Ubud_Bali_Indonesia_Pura-Dalem-Puri-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Ubud_Bali_Indonesia_Pura-Dalem-Puri-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2760
+  },
+  "river": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Pencari_batu_kali.jpg/500px-Pencari_batu_kali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Pencari_batu_kali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2848
+  },
+  "smile": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/A_Balinese_girl_posing_in_a_flower_field.jpg/500px-A_Balinese_girl_posing_in_a_flower_field.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/A_Balinese_girl_posing_in_a_flower_field.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 7956
+  },
+  "grandpa": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Bratan_Bali_Indonesia_Grandfather-and-grandson-after-Puja-01.jpg/500px-Bratan_Bali_Indonesia_Grandfather-and-grandson-after-Puja-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Bratan_Bali_Indonesia_Grandfather-and-grandson-after-Puja-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5660
+  },
+  "ogoh": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Close_up_of_a_three_faced_ogoh-ogoh_in_Ubud%2C_2018.jpg/500px-Close_up_of_a_three_faced_ogoh-ogoh_in_Ubud%2C_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Close_up_of_a_three_faced_ogoh-ogoh_in_Ubud%2C_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1440
+  },
+  "makepung": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Adu_Kecepatan.jpg/500px-Adu_Kecepatan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Adu_Kecepatan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "mangrove": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Paradise_Found.jpg/500px-Paradise_Found.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Paradise_Found.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3748
+  },
+  "toba": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Danau_Toba%2C_Sumatera.jpg/500px-Danau_Toba%2C_Sumatera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Danau_Toba%2C_Sumatera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6000
+  },
+  "sianok": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/CHN01544.jpg/500px-CHN01544.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/CHN01544.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5537
+  },
+  "palembang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Perahu_Membela_Sungai_Musi_Palembang.jpg/500px-Perahu_Membela_Sungai_Musi_Palembang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Perahu_Membela_Sungai_Musi_Palembang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3163
+  },
+  "musi": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ampera_Bridge_at_Late_Afternoon%2C_Palembang.jpg/500px-Ampera_Bridge_at_Late_Afternoon%2C_Palembang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Ampera_Bridge_at_Late_Afternoon%2C_Palembang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1984
+  },
+  "kedukan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Prasasti_Kedukan_Bukit_2.jpg/500px-Prasasti_Kedukan_Bukit_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Prasasti_Kedukan_Bukit_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4320
+  },
+  "songket": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Menenun_songket_20241116_111954.jpg/500px-Menenun_songket_20241116_111954.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Menenun_songket_20241116_111954.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3473
+  },
+  "minang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Istana_Pagaruyung.jpg/500px-Istana_Pagaruyung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Istana_Pagaruyung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5872
+  },
+  "pacujawi": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mud_Cow_Racing_-_Pacu_Jawi_-_West_Sumatra%2C_Indonesia.jpg/500px-Mud_Cow_Racing_-_Pacu_Jawi_-_West_Sumatra%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Mud_Cow_Racing_-_Pacu_Jawi_-_West_Sumatra%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5309
+  },
+  "silek": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Silek_Lanyah_2020_-_Two_men_performing_martial_art_in_a_stream.jpg/500px-Silek_Lanyah_2020_-_Two_men_performing_martial_art_in_a_stream.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Silek_Lanyah_2020_-_Two_men_performing_martial_art_in_a_stream.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5509
+  },
+  "aceh": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Meuseujid_Raya_Baiturrahman_.jpg/500px-Meuseujid_Raya_Baiturrahman_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Meuseujid_Raya_Baiturrahman_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4208
+  },
+  "saman": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Tari_Saman.jpg/500px-Tari_Saman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Tari_Saman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5184
+  },
+  "elephant": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Mahout_dan_gajah_menyemburkan_air_dari_belalainya_ke_arah_pohon%2C_CRU_Samponiet.jpg/500px-Mahout_dan_gajah_menyemburkan_air_dari_belalainya_ke_arah_pohon%2C_CRU_Samponiet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Mahout_dan_gajah_menyemburkan_air_dari_belalainya_ke_arah_pohon%2C_CRU_Samponiet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5629
+  },
+  "rafflesia": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Bunga_raflesia_arnoldii_bengkulu.jpg/500px-Bunga_raflesia_arnoldii_bengkulu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Bunga_raflesia_arnoldii_bengkulu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4288
+  },
+  "malacca": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Strait_of_Malacca_Horsburgh_1806_nla.obj-373089850.jpg/500px-Strait_of_Malacca_Horsburgh_1806_nla.obj-373089850.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Strait_of_Malacca_Horsburgh_1806_nla.obj-373089850.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 14199
+  },
+  "chola": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/500px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5849
+  },
+  "sumpah": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/MuseumSumpahPemuda-14-Jong_Batak.jpg/500px-MuseumSumpahPemuda-14-Jong_Batak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/MuseumSumpahPemuda-14-Jong_Batak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2728
+  },
+  "jakarta": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/SCBD_at_night.jpg/500px-SCBD_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/SCBD_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1200
+  },
+  "thamrin": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Thamrin_dari_Hotel_Take%27s.jpg/500px-Thamrin_dari_Hotel_Take%27s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Thamrin_dari_Hotel_Take%27s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3872
+  },
+  "carfree": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Pagi_tanpa_mobil_-_panoramio.jpg/500px-Pagi_tanpa_mobil_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Pagi_tanpa_mobil_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4313
+  },
+  "deck": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Anjungan_JPO_Karet_Sudirman_Jakarta_%282%29.jpg/500px-Anjungan_JPO_Karet_Sudirman_Jakarta_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Anjungan_JPO_Karet_Sudirman_Jakarta_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3849
+  },
+  "mrt": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Jakarta_MRT_train_departing_from_ASEAN_MRT_Station.jpg/500px-Jakarta_MRT_train_departing_from_ASEAN_MRT_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Jakarta_MRT_train_departing_from_ASEAN_MRT_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4608
+  },
+  "metro": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Jakarta_MRT_inside_the_train.jpg/500px-Jakarta_MRT_inside_the_train.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Jakarta_MRT_inside_the_train.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4608
+  },
+  "kotatua": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Jakarta_Indonesia_Jakarta-History-Museum-02.jpg/500px-Jakarta_Indonesia_Jakarta-History-Museum-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Jakarta_Indonesia_Jakarta-History-Museum-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5614
+  },
+  "harbour": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Kapal_Pinisi_Sunda_Kelapa.jpg/500px-Kapal_Pinisi_Sunda_Kelapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Kapal_Pinisi_Sunda_Kelapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "garuda": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Garuda_Pancasila.jpg/500px-Garuda_Pancasila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Garuda_Pancasila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1942
+  },
+  "glodok": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Jakarta_Indonesia-Hawkers-in-Glodok-09.jpg/500px-Jakarta_Indonesia-Hawkers-in-Glodok-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Jakarta_Indonesia-Hawkers-in-Glodok-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5590
+  },
+  "lesehan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Street_Dining_Lesehan_in_Kebayoran_Baru%2C_Jakarta.jpg/500px-Street_Dining_Lesehan_in_Kebayoran_Baru%2C_Jakarta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Street_Dining_Lesehan_in_Kebayoran_Baru%2C_Jakarta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3137
+  },
+  "warung": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Nasi_Kapau.JPG/500px-Nasi_Kapau.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Nasi_Kapau.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2268
+  },
+  "gadogado": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gado-gado_Jakarta.JPG/500px-Gado-gado_Jakarta.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Gado-gado_Jakarta.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2736
+  },
+  "rendang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Randang_Limpo_%28rendang_limpa%29.jpg/500px-Randang_Limpo_%28rendang_limpa%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Randang_Limpo_%28rendang_limpa%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2384
+  },
+  "nasipadang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Nasi_Kapau_Selera_Minang.jpg/500px-Nasi_Kapau_Selera_Minang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Nasi_Kapau_Selera_Minang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4811
+  },
+  "tumpeng": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Tumpeng_Feast.JPG/500px-Tumpeng_Feast.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Tumpeng_Feast.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2236
+  },
+  "satay": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Pedagang_Sate_%22satay_seller%22.jpg/500px-Pedagang_Sate_%22satay_seller%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Pedagang_Sate_%22satay_seller%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 8000
+  },
+  "nasigoreng": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Nasi_Goreng_Kampung.jpg/500px-Nasi_Goreng_Kampung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Nasi_Goreng_Kampung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2633
+  },
+  "klepon": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Klepon_Khas_Tulungagung.jpg/500px-Klepon_Khas_Tulungagung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Klepon_Khas_Tulungagung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2624
+  },
+  "escampur": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Es_Campur_in_a_Glass.JPG/500px-Es_Campur_in_a_Glass.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Es_Campur_in_a_Glass.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1276
+  },
+  "pempek": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Pempek_campur.JPG/500px-Pempek_campur.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Pempek_campur.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2848
+  },
+  "coffee": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bali_Coffee_anyone%3F_Hand_pounded_and_toasted_to_perfection._%282690580806%29.jpg/500px-Bali_Coffee_anyone%3F_Hand_pounded_and_toasted_to_perfection._%282690580806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Bali_Coffee_anyone%3F_Hand_pounded_and_toasted_to_perfection._%282690580806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1134
+  },
+  "kopi": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kedai_kopi_di_Banyuwangi.jpg/500px-Kedai_kopi_di_Banyuwangi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Kedai_kopi_di_Banyuwangi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5059
+  },
+  "v60": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Japanese_Iced_Coffee.jpg/500px-Japanese_Iced_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Japanese_Iced_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4000
+  },
+  "cart": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Batagor_vendor_and_his_customers.jpg/500px-Batagor_vendor_and_his_customers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Batagor_vendor_and_his_customers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5472
+  },
+  "fashion": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Svh_cAmpaign_nov2277_ukuran_asli%281%29.jpg/500px-Svh_cAmpaign_nov2277_ukuran_asli%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Svh_cAmpaign_nov2277_ukuran_asli%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2662
+  },
+  "fan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2015_Chinese_New_Year_Fashion_Show%2C_Sudirman_Street%2C_Yogyakarta%2C_2015-02-15_02.jpg/500px-2015_Chinese_New_Year_Fashion_Show%2C_Sudirman_Street%2C_Yogyakarta%2C_2015-02-15_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/2015_Chinese_New_Year_Fashion_Show%2C_Sudirman_Street%2C_Yogyakarta%2C_2015-02-15_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3456
+  },
+  "carnival": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Solo_Batik_Carnival.jpg/500px-Solo_Batik_Carnival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Solo_Batik_Carnival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1024
+  },
+  "batik": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Maestro_Batik_Tulis_di_Imogiri.jpg/500px-Maestro_Batik_Tulis_di_Imogiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Maestro_Batik_Tulis_di_Imogiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4734
+  },
+  "batikshop": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Yogyakarta_Indonesia_Taman-Sari-Batik-manufacturing-01.jpg/500px-Yogyakarta_Indonesia_Taman-Sari-Batik-manufacturing-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Yogyakarta_Indonesia_Taman-Sari-Batik-manufacturing-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3317
+  },
+  "wayang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Bercerita_dengan_Wayang.jpg/500px-Bercerita_dengan_Wayang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Bercerita_dengan_Wayang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "gamelan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Yogyakarta_Indonesia_Gamelan-players-with-gend%C3%A8r-01.jpg/500px-Yogyakarta_Indonesia_Gamelan-players-with-gend%C3%A8r-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Yogyakarta_Indonesia_Gamelan-players-with-gend%C3%A8r-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4408
+  },
+  "street": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Malioboro_Street%2C_Yogyakarta.JPG/500px-Malioboro_Street%2C_Yogyakarta.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Malioboro_Street%2C_Yogyakarta.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2268
+  },
+  "becak": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Indonesia_bike26.JPG/500px-Indonesia_bike26.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Indonesia_bike26.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2560
+  },
+  "train": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Kereta_api_melewati_jembatan.jpg/500px-Kereta_api_melewati_jembatan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Kereta_api_melewati_jembatan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4704
+  },
+  "goats": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Menggembala_Kambing.jpg/500px-Menggembala_Kambing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Menggembala_Kambing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "dipo": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Aanval_van_de_colonne_Le_Bron_de_Vexela_op_Dipo_Negoro_nabij_Gawok.jpg/500px-Aanval_van_de_colonne_Le_Bron_de_Vexela_op_Dipo_Negoro_nabij_Gawok.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Aanval_van_de_colonne_Le_Bron_de_Vexela_op_Dipo_Negoro_nabij_Gawok.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3945
+  },
+  "prokl": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Sang_Saka_Merah_Putih_being_flown_for_the_first_time_%28High_Scan%29.jpg/500px-Sang_Saka_Merah_Putih_being_flown_for_the_first_time_%28High_Scan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Sang_Saka_Merah_Putih_being_flown_for_the_first_time_%28High_Scan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1236
+  },
+  "heroes": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Surabaya_-_Heroes_Monument%2C_or_Tugu_Pahlawan.jpg/500px-Surabaya_-_Heroes_Monument%2C_or_Tugu_Pahlawan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Surabaya_-_Heroes_Monument%2C_or_Tugu_Pahlawan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5720
+  },
+  "topeng": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Tari_Topeng_2.jpg/500px-Tari_Topeng_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Tari_Topeng_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5000
+  },
+  "battle": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/LaSalle_1940_Series_52_Sedan_Burnt_Out_During_The_British_Occupation_of_Java_SE5724.jpg/500px-LaSalle_1940_Series_52_Sedan_Burnt_Out_During_The_British_Occupation_of_Java_SE5724.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/LaSalle_1940_Series_52_Sedan_Burnt_Out_During_The_British_Occupation_of_Java_SE5724.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1772
+  },
+  "suramadu": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Suramadu_3_%28cropped%29.jpg/500px-Suramadu_3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Suramadu_3_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4266
+  },
+  "karapan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Karapan_Sapi_Madura_%28cropped%29.jpg/500px-Karapan_Sapi_Madura_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Karapan_Sapi_Madura_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2258
+  },
+  "havelaar": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Band_vierde_druk_1875.jpg/500px-Band_vierde_druk_1875.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Band_vierde_druk_1875.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1179
+  },
+  "majapahit": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Kehidupan_masyarakat_desa_bejijong.jpg/500px-Kehidupan_masyarakat_desa_bejijong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Kehidupan_masyarakat_desa_bejijong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1620
+  },
+  "rinjani": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Gunung_rinjani.jpg/500px-Gunung_rinjani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Gunung_rinjani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2000
+  },
+  "gili": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Lombok_Island_and_Mount_Rinjani_from_Gili_Meno_Island%2C_Indonesia.jpg/500px-Lombok_Island_and_Mount_Rinjani_from_Gili_Meno_Island%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Lombok_Island_and_Mount_Rinjani_from_Gili_Meno_Island%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4032
+  },
+  "weaver": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Pintal_Benang_DSCF8334.jpg/500px-Pintal_Benang_DSCF8334.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Pintal_Benang_DSCF8334.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4896
+  },
+  "peresean": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Peresean_Traditional_Sport_of_Sasak_Tribe.jpg/500px-Peresean_Traditional_Sport_of_Sasak_Tribe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Peresean_Traditional_Sport_of_Sasak_Tribe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4816
+  },
+  "tambora": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Merah_putih_untuk_Tambora.jpg/500px-Merah_putih_untuk_Tambora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Merah_putih_untuk_Tambora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2976
+  },
+  "komodo": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Komodo_dragon_%28Varanus_komodoensis%29.jpg/500px-Komodo_dragon_%28Varanus_komodoensis%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Komodo_dragon_%28Varanus_komodoensis%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3670
+  },
+  "padar": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Pulau_Padar_1.jpg/500px-Pulau_Padar_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Pulau_Padar_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "manta": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Giant_Manta_AdF.jpg/500px-Giant_Manta_AdF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Giant_Manta_AdF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "kelimutu": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Beautiful_Kelimutu_at_Sunrise.jpg/500px-Beautiful_Kelimutu_at_Sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Beautiful_Kelimutu_at_Sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5360
+  },
+  "pasola": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pasola.jpg/500px-Pasola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Pasola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4096
+  },
+  "market_float": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Jukung_Pasar_Terapung.jpg/500px-Jukung_Pasar_Terapung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Jukung_Pasar_Terapung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "floating": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jukung_Teratai.jpg/500px-Jukung_Teratai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Jukung_Teratai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "orangutan": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Orangutan_Kalimantan.jpg/500px-Orangutan_Kalimantan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Orangutan_Kalimantan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2400
+  },
+  "mother": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Bornean_orangutan_%28Pongo_pygmaeus%29%2C_Tanjung_Putting_National_Park_01.jpg/500px-Bornean_orangutan_%28Pongo_pygmaeus%29%2C_Tanjung_Putting_National_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Bornean_orangutan_%28Pongo_pygmaeus%29%2C_Tanjung_Putting_National_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4180
+  },
+  "jungleriver": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Landscape_of_theTanjung_Puting_National_Park_-_Indonesia_1.jpg/500px-Landscape_of_theTanjung_Puting_National_Park_-_Indonesia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Landscape_of_theTanjung_Puting_National_Park_-_Indonesia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6720
+  },
+  "proboscis": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Delicious%21_The_best_meal_of_the_day.jpg/500px-Delicious%21_The_best_meal_of_the_day.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Delicious%21_The_best_meal_of_the_day.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3116
+  },
+  "dolphins": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Pesut_di_Teluk_Balikpapan.jpg/500px-Pesut_di_Teluk_Balikpapan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Pesut_di_Teluk_Balikpapan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2000
+  },
+  "mahakam": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Aktivitas_di_Sungai_Mahakam%2C_Kalimantan_Timur%2C_dengan_masjid_di_latar_belakang.jpg/500px-Aktivitas_di_Sungai_Mahakam%2C_Kalimantan_Timur%2C_dengan_masjid_di_latar_belakang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Aktivitas_di_Sungai_Mahakam%2C_Kalimantan_Timur%2C_dengan_masjid_di_latar_belakang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2304
+  },
+  "gubang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Gubang_151220003.JPG/500px-Gubang_151220003.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Gubang_151220003.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2895
+  },
+  "longhouse": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Betang_Pontianak.jpg/500px-Betang_Pontianak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Betang_Pontianak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4000
+  },
+  "dayak": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dayak_Couples.jpg/500px-Dayak_Couples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Dayak_Couples.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6000
+  },
+  "sandeq": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sandeq_boats_in_Majene%2C_West_Sulawesi%2C_Indonesia.jpg/500px-Sandeq_boats_in_Majene%2C_West_Sulawesi%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Sandeq_boats_in_Majene%2C_West_Sulawesi%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2354
+  },
+  "pinisi": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Perahu_Phinisi.jpg/500px-Perahu_Phinisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Perahu_Phinisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3690
+  },
+  "shipyard": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Melabuhnya_Pinisi.jpg/500px-Melabuhnya_Pinisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Melabuhnya_Pinisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4067
+  },
+  "makassar": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/A_group_of_girls_with_traditional_dress.jpg/500px-A_group_of_girls_with_traditional_dress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/A_group_of_girls_with_traditional_dress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6000
+  },
+  "macassarmap": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/AMH-4679-NA_Map_and_view_of_Macassar.jpg/500px-AMH-4679-NA_Map_and_view_of_Macassar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/AMH-4679-NA_Map_and_view_of_Macassar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2400
+  },
+  "rammang": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Rakit_Rammang-Rammang.jpg/500px-Rakit_Rammang-Rammang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Rakit_Rammang-Rammang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4024
+  },
+  "toraja": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Tongkonan_Toraja.jpg/500px-Tongkonan_Toraja.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Tongkonan_Toraja.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3000
+  },
+  "canoe": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Bermain_Perahu_%2810%29.jpg/500px-Bermain_Perahu_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Bermain_Perahu_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4000
+  },
+  "nutmeg": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Myris_fragr_Fr_080112-3294_ltn.jpg/500px-Myris_fragr_Fr_080112-3294_ltn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Myris_fragr_Fr_080112-3294_ltn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1300
+  },
+  "nutmegtree": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Myris_fragr_Fr_080112-3290_ltn.jpg/500px-Myris_fragr_Fr_080112-3290_ltn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Myris_fragr_Fr_080112-3290_ltn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1200
+  },
+  "belgica": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Fort_Belgica_%2848250814991%29.jpg/500px-Fort_Belgica_%2848250814991%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Fort_Belgica_%2848250814991%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1024
+  },
+  "neira": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Gezicht_op_Banda%2C_zuidelijke_Molukken_Rijksmuseum_SK-A-4476.jpeg/500px-Gezicht_op_Banda%2C_zuidelijke_Molukken_Rijksmuseum_SK-A-4476.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Gezicht_op_Banda%2C_zuidelijke_Molukken_Rijksmuseum_SK-A-4476.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 7046
+  },
+  "jukung": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Perahu_Sampan_Atau_Jukung.jpg/500px-Perahu_Sampan_Atau_Jukung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Perahu_Sampan_Atau_Jukung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4480
+  },
+  "rajaampat": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Wayag_Island.jpg/500px-Wayag_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Wayag_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 5954
+  },
+  "sentani": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sentani_Lake.jpg/500px-Sentani_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Sentani_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2022
+  },
+  "jayapura": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kota_Jayapura%2C_Papua.jpg/500px-Kota_Jayapura%2C_Papua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Kota_Jayapura%2C_Papua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4096
+  },
+  "papua": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Dani_people_traditional_house_near_Wamena%2C_Papua%2C_Indonesia_01.jpg/500px-Dani_people_traditional_house_near_Wamena%2C_Papua%2C_Indonesia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Dani_people_traditional_house_near_Wamena%2C_Papua%2C_Indonesia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4896
+  },
+  "asmat": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Canoe_Warriers_in_West_Papua.jpg/500px-Canoe_Warriers_in_West_Papua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Canoe_Warriers_in_West_Papua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 6428
+  },
+  "paradise": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Red_Bird-of-paradise.jpg/500px-Red_Bird-of-paradise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Red_Bird-of-paradise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1945,
+   "crop": [
+    0,
+    0,
+    1,
+    0.55
+   ]
+  },
+  "monas": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Jakarta_Panorama.jpg/500px-Jakarta_Panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Jakarta_Panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2772
+  }
+ },
+ "boats": {
+  "pinisi": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Perahu_Phinisi.jpg/500px-Perahu_Phinisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Perahu_Phinisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3690
+  },
+  "model": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Museum_Bahari_Bintan_07.jpg/500px-Museum_Bahari_Bintan_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Museum_Bahari_Bintan_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3984
+  },
+  "blue": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/A_Pinisi_Boat_miniature_in_Sultan_Hasanuddin_Airport.jpg/500px-A_Pinisi_Boat_miniature_in_Sultan_Hasanuddin_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/A_Pinisi_Boat_miniature_in_Sultan_Hasanuddin_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 2592
+  },
+  "jukung": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Perahu_Sampan_Atau_Jukung.jpg/500px-Perahu_Sampan_Atau_Jukung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Perahu_Sampan_Atau_Jukung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4480
+  },
+  "safari": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Pinisi_-_Indonesian_Sailing_Ship_1998.jpg/500px-Pinisi_-_Indonesian_Sailing_Ship_1998.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Pinisi_-_Indonesian_Sailing_Ship_1998.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 1000
+  },
+  "gili": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Lombok_Island_and_Mount_Rinjani_from_Gili_Meno_Island%2C_Indonesia.jpg/500px-Lombok_Island_and_Mount_Rinjani_from_Gili_Meno_Island%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Lombok_Island_and_Mount_Rinjani_from_Gili_Meno_Island%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 4032
+  },
+  "museum": {
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Museum_Bahari_Bintan_08.jpg/500px-Museum_Bahari_Bintan_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Museum_Bahari_Bintan_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "w": 3984
+  }
+ }
+}
