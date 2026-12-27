@@ -1,0 +1,46 @@
+name: Deploy scoreboard
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', '.github/workflows/server.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: server
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    defaults:
+      run: { working-directory: server }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node test.js
+      - name: Check the Cloudflare codes
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Secret CLOUDFLARE_API_TOKEN is missing"; exit 1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::Secret CLOUDFLARE_ACCOUNT_ID is missing"; exit 1; }
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          r=$(curl -s -H "$auth" "$api"); s=$(echo "$r" | jq -r '.result.subdomain // empty')
+          if [ -z "$s" ]; then
+            echo "No workers.dev address yet: $(echo "$r" | jq -c '.errors')"
+            r=$(curl -s -X PUT -H "$auth" -H 'Content-Type: application/json' -d '{"subdomain":"almondboy666"}' "$api"); s=$(echo "$r" | jq -r '.result.subdomain // empty')
+            [ -n "$s" ] || { echo "::error::Cloudflare refused: $(echo "$r" | jq -c '.errors')"; exit 1; }
+          fi
+          echo "URL=https://bahasa-drill.$s.workers.dev" >> "$GITHUB_ENV"; echo "::notice::URL bahasa-drill.$s.workers.dev"
+      - run: npx --yes wrangler@4 deploy
+      - name: Try it out
+        run: |
+          for i in $(seq 30); do curl -sf "$URL/" && break; sleep 5; done; echo
+          post() { curl -sS -X POST -H 'Content-Type: application/json' -d "$2" "$URL$1"; }
+          a=$(post /create '{"name":"Test"}'); c=$(echo "$a" | jq -r .code); t=$(echo "$a" | jq -r .token)
+          me="\"code\":\"$c\",\"token\":\"$t\""
+          post /sync "{$me,\"score\":{\"points\":55}}" | jq -e '.players[0].points==55'
+          curl -sf "$URL/key" | jq -e '.key|length==87'
+          post /leave "{$me}" | jq -e .left
