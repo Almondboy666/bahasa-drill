@@ -1,129 +1,95 @@
 {
- "banda": [
-  "cat:Fort Belgica",
-  "cat:Banda Neira",
-  "cat:Banda Islands"
+ "carnaval": [
+  "cat:Jember Fashion Carnaval",
+  "cat:Jember Fashion Carnival",
+  "cat:Solo Batik Carnival"
  ],
- "nutmeg": [
-  "cat:Nutmeg in Indonesia",
-  "cat:Myristica fragrans",
-  "cat:Myristica fragrans (fruit)"
+ "kebaya": [
+  "cat:Kebaya",
+  "cat:Women wearing kebaya",
+  "cat:Women wearing kebaya in Indonesia"
  ],
- "heroes": [
-  "cat:Tugu Pahlawan",
-  "cat:Heroes Monument (Surabaya)",
-  "cat:Heroic Monument"
+ "dancers": [
+  "cat:Dancers of Indonesia",
+  "cat:Female dancers from Indonesia",
+  "cat:Balinese dance",
+  "cat:Legong",
+  "cat:Quality images of dances of Indonesia",
+  "cat:Featured pictures of dances of Indonesia"
  ],
- "surabaya": [
-  "cat:Suramadu Bridge",
-  "cat:Suramadu National Bridge",
-  "cat:Surabaya"
+ "dance2": [
+  "cat:Dances of Indonesia",
+  "cat:Saman dance",
+  "cat:Pendet",
+  "cat:Jaipongan",
+  "cat:Javanese dance"
  ],
- "battle": [
-  "cat:Battle of Surabaya"
+ "women_work": [
+  "cat:Women at work in Indonesia",
+  "cat:Women of Indonesia by occupation",
+  "cat:Women in markets in Indonesia",
+  "cat:Street vendors in Indonesia"
  ],
- "prokl": [
-  "cat:Proclamation of Indonesian Independence",
-  "cat:Indonesian Declaration of Independence"
+ "fashion": [
+  "cat:Fashion of Indonesia",
+  "cat:Fashion in Indonesia",
+  "cat:Fashion shows in Indonesia"
  ],
- "rinjani": [
-  "cat:Mount Rinjani",
-  "cat:Rinjani",
-  "cat:Segara Anak"
+ "night": [
+  "cat:Jakarta at night",
+  "cat:Skyline of Jakarta",
+  "cat:Skylines in Indonesia",
+  "cat:Night in Jakarta"
  ],
- "lombok": [
-  "cat:Lombok",
-  "cat:Sade, Lombok",
-  "cat:Sasak people",
-  "cat:Beaches of Lombok"
+ "sky": [
+  "cat:Skyscrapers in Jakarta",
+  "cat:Bundaran HI",
+  "cat:Hotel Indonesia Roundabout",
+  "cat:Sudirman Central Business District"
  ],
- "mahakam": [
-  "cat:Mahakam River",
-  "cat:Samarinda"
+ "mrt": [
+  "cat:Jakarta MRT",
+  "cat:MRT Jakarta",
+  "cat:Whoosh (high-speed rail)",
+  "cat:Jakarta-Bandung high-speed railway"
  ],
- "dayak": [
-  "cat:Dayak people",
-  "cat:Rumah Betang",
-  "cat:Longhouses in Indonesia",
-  "cat:Dayak people of Indonesia"
+ "modern": [
+  "cat:Surabaya at night",
+  "cat:Bandung",
+  "cat:Skyscrapers in Surabaya",
+  "cat:Buildings in Bandung"
  ],
- "nusantara": [
-  "cat:Nusantara (city)",
-  "cat:Nusantara (planned city)",
-  "cat:Istana Garuda"
+ "cafe": [
+  "cat:Coffeehouses in Indonesia",
+  "cat:Coffee shops in Indonesia",
+  "cat:Caf\u00e9s in Indonesia"
  ],
- "sentani": [
-  "cat:Lake Sentani",
-  "cat:Jayapura"
+ "food": [
+  "cat:Quality images of food of Indonesia",
+  "cat:Cuisine of Indonesia",
+  "cat:Featured pictures of food of Indonesia"
  ],
- "tambora": [
-  "cat:Mount Tambora"
+ "street_food": [
+  "cat:Street food of Indonesia",
+  "cat:Food stalls in Indonesia",
+  "cat:Night markets in Indonesia"
  ],
- "wallace": [
-  "cat:Alfred Russel Wallace"
+ "dish": [
+  "cat:Gado-gado",
+  "cat:Soto ayam",
+  "cat:Bakso",
+  "cat:Martabak"
  ],
- "dipo": [
-  "cat:Prince Diponegoro",
-  "cat:Diponegoro"
+ "dish2": [
+  "cat:Rijsttafel",
+  "cat:Nasi tumpeng",
+  "cat:Tumpeng",
+  "cat:Nasi campur"
  ],
- "havelaar": [
-  "cat:Max Havelaar"
- ],
- "batavia": [
-  "cat:Maps of Batavia",
-  "cat:Batavia (Dutch East Indies)",
-  "cat:Old maps of Jakarta"
- ],
- "makassar": [
-  "cat:Paotere",
-  "cat:Fort Rotterdam",
-  "cat:Makassar"
- ],
- "maros": [
-  "cat:Leang-Leang",
-  "cat:Rammang-Rammang",
-  "cat:Caves in the Maros-Pangkep karst"
- ],
- "durian": [
-  "cat:Durian in Indonesia",
-  "cat:Durio zibethinus (fruit)"
- ],
- "coffee": [
-  "cat:Coffee in Indonesia",
-  "cat:Coffee production in Indonesia"
- ],
- "ternate": [
-  "cat:Ternate",
-  "cat:Mount Gamalama"
- ],
- "founders": [
-  "cat:Mohammad Hatta",
-  "cat:Sukarno"
- ],
- "tanjung": [
-  "cat:Tanjung Puting National Park",
-  "cat:Tanjung Puting"
- ],
- "perken": [
-  "cat:Cultivation System",
-  "cat:Nutmeg plantations"
- ],
- "nyepi": [
-  "cat:Ogoh-ogoh",
-  "cat:Nyepi"
- ],
- "canang": [
-  "cat:Canang sari"
- ],
- "majapahit": [
-  "cat:Trowulan",
-  "cat:Majapahit"
- ],
- "tigersum": [
-  "cat:Panthera tigris sumatrae in Indonesia"
- ],
- "pagi": [
-  "cat:Sunrises of Indonesia",
-  "cat:Beaches of Indonesia"
+ "sweets": [
+  "cat:Es campur",
+  "cat:Es cendol",
+  "cat:Cendol",
+  "cat:Klepon"
  ]
 }
