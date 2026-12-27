@@ -45,7 +45,8 @@ export class Crew {
   async fetch(req) {
     const path = new URL(req.url).pathname, b = await req.json();
     if (path === '/key' || path === '/vapid') {
-      let v = await this.s.get('vapid'); if (!v) { v = await newVapid(); await this.s.put('vapid', v) }
+      // one shared promise, so two requests at once can never make two keys
+      const v = await (this.key ??= (async () => { let k = await this.s.get('vapid'); if (!k) { k = await newVapid(); await this.s.put('vapid', k) } return k })());
       return json(path === '/key' ? { key: v.pub } : v);
     }
     if (path === '/count') {
