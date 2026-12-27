@@ -32,7 +32,7 @@ async sync(did,keep){
 function out(){cr={code:'',token:'',board:null,sent:'',at:0,tab:'all',push:false};save();try{native()&&native().account('','','')}catch(e){}draw();dispatchEvent(new Event('crew'))}
 const msg=t=>{const m=$('cmsg');if(m)m.textContent=t};
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<3?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-const BOAT=(c,s=40)=>`<svg viewBox="0 0 48 40" width="${s}" height="${s*40/48}" aria-hidden="true"><path class="ml" d="M23 31V5"/><path class="sl" d="M24 4Q42 12 41 27L24 28Z"/><path d="M24 16Q36 18 40.500 22L41 27L24 28Z" fill="${c}"/><path d="M3 27Q8 30 23 30T45 26Q41 37 32 37H15Q7 37 3 27Z" fill="${c}"/></svg>`;
+const BOAT=(c,s=44)=>`<span class="bx"><img src="photos/boat.webp" width="${s}" height="${s}" alt=""><i style="background:${c}"></i></span>`;
 const COL=['#c93f26','#7b4bb3','#1f7a4a','#d9860f','#1c6fb0','#b3337a','#5b6f6c','#8a5a2b'];
 Crew.color=p=>p.me?COL[0]:COL[1+Crew.players().filter(x=>!x.me).findIndex(x=>x.id==p.id)%7];Crew.boat=BOAT;
 function draw(){
@@ -50,7 +50,7 @@ function draw(){
   const w=cr.tab=='week',ps=Crew.players().slice().sort((a,b)=>w?b.week-a.week||b.points-a.points:b.points-a.points),top=Math.max(1,...ps.map(p=>w?p.week:p.points));
   const code=cr.code.slice(0,4)+'-'+cr.code.slice(4);
   v.innerHTML=`<h2>Scoreboard</h2><div class="chips" id="ct"><button type="button" class="chip" data-t="all" aria-pressed="${!w}">All time</button><button type="button" class="chip" data-t="week" aria-pressed="${w}">This week</button></div>
-  <ol class="board">${ps.map((p,i)=>{const n=w?p.week:p.points;return`<li class="${p.me?'me':''}"><div class="who"><span class="rk">${i+1}</span><b>${esc(p.name)}${p.me?' (you)':''}</b><span class="pt">${n} pts</span></div><div class="lane"><i style="width:${n/top*100}%"></i><span style="left:calc((100% - 40px)*${n/top})">${BOAT(Crew.color(p))}</span></div><small>${p.lessons} lesson${p.lessons==1?'':'s'}, ${p.words} word${p.words==1?'':'s'}, ${p.sentences} sentence${p.sentences==1?'':'s'}, ${p.grammar} grammar. Active ${ago(p.seen)}.</small></li>`}).join('')}</ol>
+  <ol class="board">${ps.map((p,i)=>{const n=w?p.week:p.points;return`<li class="${p.me?'me':''}"><div class="who"><span class="rk">${i+1}</span><b>${esc(p.name)}${p.me?' (you)':''}</b><span class="pt">${n} pts</span></div><div class="lane"><i style="width:${n/top*100}%"></i><span style="left:calc((100% - 44px)*${n/top})">${BOAT(Crew.color(p))}</span></div><small>${p.lessons} lesson${p.lessons==1?'':'s'}, ${p.words} word${p.words==1?'':'s'}, ${p.sentences} sentence${p.sentences==1?'':'s'}, ${p.grammar} grammar. Active ${ago(p.seen)}.</small></li>`}).join('')}</ol>
   ${ps.length<2?'<p>You are alone on the water. Send your code to someone!</p>':''}
   <div class="codebox"><span>Crew code</span><b>${code}</b></div><div class="foot2"><button type="button" class="main" id="cshare">Copy invitation</button></div>
   <p class="note" id="cmsg" aria-live="polite">${cr.at?'Updated '+ago(cr.at)+'.':''}</p>

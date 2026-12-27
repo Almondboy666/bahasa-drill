@@ -4,7 +4,7 @@
 // checks: [question, [right, wrong, ...], why]
 // scene lines: [speaker, bahasa, english]; choice options: [bahasa, english, verdict 2=great 1=okay 0=oops, speaker, reaction, english, why]
 (window.STOPS = window.STOPS || {}).sumatra = {
-  id: 'sumatra', name: 'Sumatra', place: 'Palembang', title: 'Sumatra: first words on the river',
+  id: 'sumatra', prefix: 'su', name: 'Sumatra', place: 'Palembang', title: 'Sumatra: first words on the river',
   intro: 'You arrive by boat in Palembang, the old river city where the story of the Indonesian language begins.',
   lessons: [
   { id: 'su1', title: 'Selamat pagi!', sub: 'Greet people at any time of day', place: 'The harbour',

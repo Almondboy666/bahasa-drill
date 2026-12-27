@@ -346,11 +346,6 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Kedai_kopi_di_Banyuwangi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "w": 5059
   },
-  "v60": {
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Japanese_Iced_Coffee.jpg/500px-Japanese_Iced_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Japanese_Iced_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "w": 4000
-  },
   "cart": {
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Batagor_vendor_and_his_customers.jpg/500px-Batagor_vendor_and_his_customers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Batagor_vendor_and_his_customers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -644,7 +639,13 @@
   "papua": {
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Dani_people_traditional_house_near_Wamena%2C_Papua%2C_Indonesia_01.jpg/500px-Dani_people_traditional_house_near_Wamena%2C_Papua%2C_Indonesia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Dani_people_traditional_house_near_Wamena%2C_Papua%2C_Indonesia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "w": 4896
+   "w": 4896,
+   "crop": [
+    0.32,
+    0,
+    1,
+    1
+   ]
   },
   "asmat": {
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Canoe_Warriers_in_West_Papua.jpg/500px-Canoe_Warriers_in_West_Papua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

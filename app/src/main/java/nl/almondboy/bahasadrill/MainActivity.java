@@ -37,9 +37,25 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri url = request.getUrl();
+                if (HOST.equals(url.getHost())) return false;
+                // Links to the photographers open in the normal browser.
+                if ("https".equals(url.getScheme()) && request.hasGesture()) {
+                    try {
+                        startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, url));
+                    } catch (android.content.ActivityNotFoundException none) {
+                        // No browser on this device.
+                    }
+                }
+                return true;
+            }
+
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 String path = request.getUrl().getPath();
@@ -119,6 +135,7 @@ public class MainActivity extends Activity {
         if (path.endsWith(".js")) return "text/javascript";
         if (path.endsWith(".css")) return "text/css";
         if (path.endsWith(".ttf")) return "font/ttf";
+        if (path.endsWith(".webp")) return "image/webp";
         return "application/octet-stream";
     }
 
