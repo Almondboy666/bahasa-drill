@@ -1,117 +1,129 @@
 {
- "fp": [
-  "cat:Featured pictures of Indonesia"
+ "banda": [
+  "cat:Fort Belgica",
+  "cat:Banda Neira",
+  "cat:Banda Islands"
  ],
- "qi": [
-  "cat:Quality images of Indonesia"
+ "nutmeg": [
+  "cat:Nutmeg in Indonesia",
+  "cat:Myristica fragrans",
+  "cat:Myristica fragrans (fruit)"
  ],
- "people": [
-  "cat:People of Indonesia",
-  "cat:Quality images of people of Indonesia",
-  "cat:Featured pictures of people of Indonesia"
+ "heroes": [
+  "cat:Tugu Pahlawan",
+  "cat:Heroes Monument (Surabaya)",
+  "cat:Heroic Monument"
  ],
- "women": [
-  "cat:Women of Indonesia",
-  "cat:Women in Bali",
-  "cat:Women of Bali"
+ "surabaya": [
+  "cat:Suramadu Bridge",
+  "cat:Suramadu National Bridge",
+  "cat:Surabaya"
  ],
- "children": [
-  "cat:Children of Indonesia",
-  "cat:Children in Bali"
+ "battle": [
+  "cat:Battle of Surabaya"
  ],
- "farmers": [
-  "cat:Farmers of Indonesia",
-  "cat:Farmers in Bali",
-  "cat:Rice farming in Indonesia"
+ "prokl": [
+  "cat:Proclamation of Indonesian Independence",
+  "cat:Indonesian Declaration of Independence"
  ],
- "dani": [
-  "cat:Dani people",
-  "cat:Baliem Valley Festival",
-  "cat:Asmat people",
-  "cat:Papuan people"
+ "rinjani": [
+  "cat:Mount Rinjani",
+  "cat:Rinjani",
+  "cat:Segara Anak"
  ],
- "pinisi": [
-  "cat:Pinisi",
-  "cat:Pinisi ships",
-  "cat:Phinisi"
+ "lombok": [
+  "cat:Lombok",
+  "cat:Sade, Lombok",
+  "cat:Sasak people",
+  "cat:Beaches of Lombok"
  ],
- "sandeq": [
-  "cat:Sandeq",
-  "cat:Sandeq boats"
+ "mahakam": [
+  "cat:Mahakam River",
+  "cat:Samarinda"
  ],
- "jukung": [
-  "cat:Jukung",
-  "cat:Jukungs of Bali",
-  "cat:Jukung in Bali"
+ "dayak": [
+  "cat:Dayak people",
+  "cat:Rumah Betang",
+  "cat:Longhouses in Indonesia",
+  "cat:Dayak people of Indonesia"
  ],
- "perahu": [
-  "cat:Perahu",
-  "cat:Traditional boats of Indonesia",
-  "cat:Sailing ships of Indonesia",
-  "cat:Boats of Indonesia"
+ "nusantara": [
+  "cat:Nusantara (city)",
+  "cat:Nusantara (planned city)",
+  "cat:Istana Garuda"
  ],
- "replica": [
-  "cat:Samudra Raksa",
-  "cat:Borobudur ship",
-  "cat:Borobudur Ship"
+ "sentani": [
+  "cat:Lake Sentani",
+  "cat:Jayapura"
  ],
- "pasola": [
-  "cat:Pasola"
+ "tambora": [
+  "cat:Mount Tambora"
  ],
- "karapan": [
-  "cat:Karapan sapi"
+ "wallace": [
+  "cat:Alfred Russel Wallace"
  ],
- "becak": [
-  "cat:Becaks",
-  "cat:Cycle rickshaws in Indonesia",
-  "cat:Becak"
+ "dipo": [
+  "cat:Prince Diponegoro",
+  "cat:Diponegoro"
  ],
- "warung": [
-  "cat:Warungs",
-  "cat:Warung",
-  "cat:Street food in Indonesia"
+ "havelaar": [
+  "cat:Max Havelaar"
  ],
- "nasalis": [
-  "cat:Nasalis larvatus",
-  "cat:Featured pictures of Nasalis larvatus"
+ "batavia": [
+  "cat:Maps of Batavia",
+  "cat:Batavia (Dutch East Indies)",
+  "cat:Old maps of Jakarta"
  ],
- "paradise": [
-  "cat:Paradisaea minor",
-  "cat:Paradisaea rubra",
-  "cat:Cicinnurus respublica"
+ "makassar": [
+  "cat:Paotere",
+  "cat:Fort Rotterdam",
+  "cat:Makassar"
  ],
- "nias": [
-  "cat:Stone jumping in Nias",
-  "cat:Hombo batu",
-  "cat:Fahombo"
+ "maros": [
+  "cat:Leang-Leang",
+  "cat:Rammang-Rammang",
+  "cat:Caves in the Maros-Pangkep karst"
  ],
- "rafflesia": [
-  "cat:Rafflesia arnoldii",
-  "cat:Rafflesia arnoldii (flower)"
+ "durian": [
+  "cat:Durian in Indonesia",
+  "cat:Durio zibethinus (fruit)"
  ],
- "relief": [
-  "cat:Borobudur ship reliefs",
-  "cat:Ship reliefs of Borobudur",
-  "cat:Reliefs of Borobudur"
+ "coffee": [
+  "cat:Coffee in Indonesia",
+  "cat:Coffee production in Indonesia"
  ],
- "pempek": [
-  "cat:Pempek"
+ "ternate": [
+  "cat:Ternate",
+  "cat:Mount Gamalama"
  ],
- "sianok": [
-  "cat:Ngarai Sianok",
-  "cat:Sianok Canyon"
+ "founders": [
+  "cat:Mohammad Hatta",
+  "cat:Sukarno"
  ],
- "merapi": [
-  "cat:Mount Merapi",
-  "cat:Merapi"
+ "tanjung": [
+  "cat:Tanjung Puting National Park",
+  "cat:Tanjung Puting"
  ],
- "monas": [
-  "cat:National Monument (Indonesia)",
-  "cat:National Monument, Jakarta",
-  "cat:Monumen Nasional"
+ "perken": [
+  "cat:Cultivation System",
+  "cat:Nutmeg plantations"
  ],
- "kedukan": [
-  "cat:Kedukan Bukit Inscription",
-  "cat:Kedukan Bukit inscription"
+ "nyepi": [
+  "cat:Ogoh-ogoh",
+  "cat:Nyepi"
+ ],
+ "canang": [
+  "cat:Canang sari"
+ ],
+ "majapahit": [
+  "cat:Trowulan",
+  "cat:Majapahit"
+ ],
+ "tigersum": [
+  "cat:Panthera tigris sumatrae in Indonesia"
+ ],
+ "pagi": [
+  "cat:Sunrises of Indonesia",
+  "cat:Beaches of Indonesia"
  ]
 }
