@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golflengte</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#15130f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="192.png"><link rel="apple-touch-icon" href="192.png">
+<style>
+body{margin:0;min-height:100dvh;background:#15130f;color:#fff8ea;font:18px/1.5 system-ui,sans-serif;display:grid;place-content:center;padding:24px;box-sizing:border-box}
+main{max-width:420px}img{width:112px;border-radius:26px;display:block}h1{font-size:38px;margin:18px 0 6px;line-height:1.1}ol{padding-left:1.2em}
+a{display:inline-block;background:#ffd02e;color:#15130f;font-weight:700;padding:14px 24px;border-radius:99px;text-decoration:none}
+</style></head><body><main><img src="192.png" alt=""><h1>Golflengte</h1>
+<div id="how" hidden><p>Zet dit icoon op je startscherm:</p><ol><li>Tik op de drie puntjes van je browser.</li><li>Kies <b>Toevoegen aan startscherm</b> of <b>Installeren</b>.</li></ol></div>
+<p id="go" hidden>Je lessen worden geopend. Gebeurt er niets, tik dan op de knop.</p>
+<a href="https://claude.ai/code/artifact/d6679e87-0da8-4e5c-bd30-4b9292062554">Open je lessen</a></main>
+<script>
+// From the home screen: go straight on. In a normal tab: first show how to add the icon.
+const start = new URLSearchParams(location.search).has('start') || matchMedia('(display-mode: standalone)').matches;
+document.getElementById(start ? 'go' : 'how').hidden = false;
+if (start) location.replace(document.querySelector('a').href);
+else history.replaceState(null, '', './?start'); // so a plain shortcut also opens the lessons
+</script></body></html>
