@@ -20,7 +20,7 @@ android {
     }
     signingConfigs {
         if (keyFile) {
-            // The key itself is the secret (SIGNING_KEY); this password only satisfies the file format.
+            // The key itself is the secret (BAHASAKEY); this password only satisfies the file format.
             release {
                 storeFile file(keyFile)
                 storePassword 'bahasa-drill'
