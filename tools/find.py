@@ -21,9 +21,14 @@ for key, queries in TOPICS.items():
     seen = {}
     if time.time() > END: print('no time for', key); continue
     for q in queries:
-        how = dict(generator='categorymembers', gcmtitle='Category:' + q[4:], gcmtype='file', gcmlimit=100) if q.startswith('cat:') else dict(generator='search', gsrnamespace=6, gsrsearch=q + ' filetype:bitmap', gsrlimit=50)
+        how = dict(generator='categorymembers', gcmtitle='Category:' + q[4:], gcmtype='file', gcmlimit=50) if q.startswith('cat:') else dict(generator='search', gsrnamespace=6, gsrsearch=q + ' filetype:bitmap', gsrlimit=50)
         d = get(action='query', **how, prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=500)
-        for p in d.get('query', {}).get('pages', []):
+        pages = d.get('query', {}).get('pages', [])
+        for _ in range(3):
+            if not (q.startswith('cat:') and d.get('continue')): break
+            d = get(action='query', **how, prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=500, **d['continue']); pages += d.get('query', {}).get('pages', [])
+        for p in pages:
+            if not p.get('imageinfo'): continue
             i = p['imageinfo'][0]; m = i.get('extmetadata', {}); lic = clean(m.get('LicenseShortName', {}).get('value'))
             if not OK.match(lic) or i['width'] < 1000 or i['mime'] not in ('image/jpeg', 'image/png'): continue
             a = (m.get('Assessments', {}).get('value') or '').lower(); cats = (m.get('Categories', {}).get('value') or '')
