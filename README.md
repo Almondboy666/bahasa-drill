@@ -1,6 +1,10 @@
 # Bahasa Drill
 
-Offline Android app around one page: `app/src/main/assets/index.html`.
+Offline app to learn Indonesian. All source is in `app/src/main/assets`:
+
+- `index.html`: practice page and layout
+- `journey.js`, `journey.css`: map, lessons, review, timeline, logbook
+- `data/*.js`: lesson content, one file per stop
 
 Every push to `main` builds a signed `bahasa-drill.apk` and puts it under **Releases**.
 Install it over the old version; progress is kept.

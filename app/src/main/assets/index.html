@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bahasa word drill</title>
+<title>Bahasa Drill</title>
 <style>
 @font-face{font-family:"Baloo 2";src:url(fonts/baloo2.ttf);font-weight:400 800}
 @font-face{font-family:Nunito;src:url(fonts/nunito.ttf);font-weight:200 1000}
@@ -18,7 +18,7 @@
 body{margin:0;position:relative;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23b0762c' stroke-opacity='.2' stroke-width='1.500'%3E%3Cellipse cx='12' cy='12' rx='11.500' ry='6.500' transform='rotate(45 12 12)'/%3E%3Cellipse cx='36' cy='12' rx='11.500' ry='6.500' transform='rotate(-45 36 12)'/%3E%3Cellipse cx='12' cy='36' rx='11.500' ry='6.500' transform='rotate(-45 12 36)'/%3E%3Cellipse cx='36' cy='36' rx='11.500' ry='6.500' transform='rotate(45 36 36)'/%3E%3C/g%3E%3Cg fill='%23b0762c' fill-opacity='.26'%3E%3Ccircle cx='24' cy='24' r='1.800'/%3E%3Ccircle r='1.800'/%3E%3Ccircle cx='48' r='1.800'/%3E%3Ccircle cy='48' r='1.800'/%3E%3Ccircle cx='48' cy='48' r='1.800'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .wrap{max-width:760px;margin:0 auto;padding:18px max(4vw,16px) 60px}
 h1{font:800 34px/1.05 "Baloo 2",system-ui,sans-serif;color:#fff;margin:0 0 4px;text-wrap:balance}
-.sub{color:#fff;margin:0;height:148px;font-size:15px}
+.sub{color:#fff;margin:0;font-size:15px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{flex:1;background:light-dark(rgba(3,56,66,.72),rgba(4,24,36,.7));color:#fff;font:800 18px "Baloo 2",sans-serif;border-radius:14px;min-height:48px;padding:8px 6px}
 .tab[aria-pressed=true]{background:var(--acc);color:#3a1c08}
@@ -99,6 +99,7 @@ body{isolation:isolate}
 @media(prefers-reduced-motion:reduce){.boat{animation:none;transition:none}}
 .deck{position:relative}.flower{z-index:1;pointer-events:none;position:absolute!important;left:-12px;top:-18px;fill:#fff;filter:drop-shadow(0 2px 3px rgba(60,20,0,.35))}.flower .y{fill:#f6b02c}
 </style>
+<link rel="stylesheet" href="journey.css">
 </head>
 <body>
 <div class="scene" aria-hidden="true"><svg viewBox="-1200 0 2400 440" width="2400" height="440"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".5"/><stop class="s3" offset=".8"/><stop class="s4" offset="1"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop class="w1" offset="0"/><stop class="w2" offset="1"/></linearGradient></defs>
@@ -112,8 +113,17 @@ body{isolation:isolate}
 <path class="tr" d="M-692.1,197Q-693.0,173.0 -699.05,157L-696.95,157Q-688.8000000000001,175.0 -687.2,197Z"/><path class="lf2" d="M-698.0,157.0Q-708.9,161.3 -717.7,168.6Q-708.9,166.2 -698.0,157.0Z"/><path class="lf" d="M-698.0,157.0Q-710.6,151.2 -720.9,162.9Q-710.6,156.1 -698.0,157.0Z"/><path class="lf2" d="M-698.0,157.0Q-706.8,141.7 -714.1,155.8Q-706.8,146.6 -698.0,157.0Z"/><path class="lf" d="M-698.0,157.0Q-701.0,139.1 -703.4,152.6Q-701.0,144.0 -698.0,157.0Z"/><path class="lf2" d="M-698.0,157.0Q-695.0,139.1 -692.6,152.6Q-695.0,144.0 -698.0,157.0Z"/><path class="lf" d="M-698.0,157.0Q-689.2,141.7 -681.9,155.8Q-689.2,146.6 -698.0,157.0Z"/><path class="lf2" d="M-698.0,157.0Q-685.4,151.2 -675.1,162.9Q-685.4,156.1 -698.0,157.0Z"/><path class="lf" d="M-698.0,157.0Q-687.1,161.3 -678.3,168.6Q-687.1,166.2 -698.0,157.0Z"/><circle class="tr" cx="-699.4" cy="159.1" r="1.68"/><circle class="tr" cx="-695.9" cy="159.45" r="1.68"/><path class="tr" d="M-665.8,197Q-663.6,177.8 -656.9,165L-655.1,165Q-660.0,179.4 -661.6,197Z"/><path class="lf2" d="M-656.0,165.0Q-665.3,168.7 -672.9,174.9Q-665.3,172.9 -656.0,165.0Z"/><path class="lf" d="M-656.0,165.0Q-666.8,160.0 -675.6,170.0Q-666.8,164.2 -656.0,165.0Z"/><path class="lf2" d="M-656.0,165.0Q-663.6,151.8 -669.8,163.9Q-663.6,156.0 -656.0,165.0Z"/><path class="lf" d="M-656.0,165.0Q-658.5,149.6 -660.6,161.3Q-658.5,153.8 -656.0,165.0Z"/><path class="lf2" d="M-656.0,165.0Q-653.5,149.6 -651.4,161.3Q-653.5,153.8 -656.0,165.0Z"/><path class="lf" d="M-656.0,165.0Q-648.4,151.8 -642.2,163.9Q-648.4,156.0 -656.0,165.0Z"/><path class="lf2" d="M-656.0,165.0Q-645.2,160.0 -636.4,170.0Q-645.2,164.2 -656.0,165.0Z"/><path class="lf" d="M-656.0,165.0Q-646.7,168.7 -639.1,174.9Q-646.7,172.9 -656.0,165.0Z"/><circle class="tr" cx="-657.2" cy="166.8" r="1.44"/><circle class="tr" cx="-654.2" cy="167.1" r="1.44"/><path class="tr" d="M637.9,197Q640.4,171.8 647.95,155L650.05,155Q644.5999999999999,173.9 642.8,197Z"/><path class="lf2" d="M649.0,155.0Q638.1,159.3 629.3,166.6Q638.1,164.2 649.0,155.0Z"/><path class="lf" d="M649.0,155.0Q636.4,149.2 626.1,160.9Q636.4,154.1 649.0,155.0Z"/><path class="lf2" d="M649.0,155.0Q640.2,139.7 632.9,153.8Q640.2,144.6 649.0,155.0Z"/><path class="lf" d="M649.0,155.0Q646.0,137.1 643.6,150.6Q646.0,142.0 649.0,155.0Z"/><path class="lf2" d="M649.0,155.0Q652.0,137.1 654.4,150.6Q652.0,142.0 649.0,155.0Z"/><path class="lf" d="M649.0,155.0Q657.8,139.7 665.1,153.8Q657.8,144.6 649.0,155.0Z"/><path class="lf2" d="M649.0,155.0Q661.6,149.2 671.9,160.9Q661.6,154.1 649.0,155.0Z"/><path class="lf" d="M649.0,155.0Q659.9,159.3 668.7,166.6Q659.9,164.2 649.0,155.0Z"/><circle class="tr" cx="647.6" cy="157.1" r="1.68"/><circle class="tr" cx="651.1" cy="157.45" r="1.68"/>
 <path class="fm" d="M-1200,402q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0V460H-1200Z"/><path class="sd" transform="translate(30,9)" d="M-1200,402q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0q50,-7 100,0t100,0q50,-16 100,0t100,0V460H-1200Z"/></svg></div>
 <div class="wrap">
-  <h1>Bahasa word drill</h1>
-  <p class="sub">Sail to the island, word by word.</p>
+  <div class="head" id="head"><h1>Bahasa Drill</h1>
+  <p class="sub" id="sub">Learn the language, island by island.</p></div>
+<main id="v-journey">
+  <div class="sea-stats" id="jstats"></div>
+  <section class="panel map"><h2>Your voyage</h2><div class="nx" id="nx1"></div><div class="mapbox" id="mapbox" tabindex="0" aria-label="Map, scroll sideways"></div><div class="chips"><button type="button" class="chip" aria-pressed="true">1 Traveller</button><button type="button" class="chip" disabled>2 Guest</button><button type="button" class="chip" disabled>3 Resident</button></div></section>
+  <section class="panel" id="stop"></section>
+</main>
+<main id="v-timeline" hidden><section class="panel" id="time"></section></main>
+<main id="v-logbook" hidden><section class="panel" id="log"></section></main>
+<main id="v-lesson" hidden><div class="ltop"><button type="button" id="lx" aria-label="Close lesson">✕</button><div class="sea" id="lsea"><div class="bar"><i id="lbar"></i></div><svg class="goal" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><path class="tr" d="M18.2,38Q19.8,23.6 24.1,14L25.9,14Q23.4,24.799999999999997 22.4,38Z"/><path class="lf2" d="M25.0,14.0Q15.7,17.7 8.1,23.9Q15.7,21.9 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q14.2,9.0 5.4,19.0Q14.2,13.2 25.0,14.0Z"/><path class="lf2" d="M25.0,14.0Q17.4,0.8 11.2,12.9Q17.4,5.0 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q22.5,-1.4 20.4,10.3Q22.5,2.8 25.0,14.0Z"/><path class="lf2" d="M25.0,14.0Q27.5,-1.4 29.6,10.3Q27.5,2.8 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q32.6,0.8 38.8,12.9Q32.6,5.0 25.0,14.0Z"/><path class="lf2" d="M25.0,14.0Q35.8,9.0 44.6,19.0Q35.8,13.2 25.0,14.0Z"/><path class="lf" d="M25.0,14.0Q34.3,17.7 41.9,23.9Q34.3,21.9 25.0,14.0Z"/><circle class="tr" cx="23.8" cy="15.8" r="1.44"/><circle class="tr" cx="26.8" cy="16.1" r="1.44"/><path class="bch" d="M2,42Q12,33 24,35T42,42Z"/></svg><svg class="boat" viewBox="0 0 48 40" width="48" height="40" aria-hidden="true"><path class="ml" d="M23,31V5"/><path class="sl" d="M24,4Q42,12 41,27L24,28Z"/><path class="sl2" d="M24,16Q36,18 40.500,22L41,27L24,28Z"/><path class="hl" d="M3,27Q8,30 23,30T45,26Q41,37 32,37H15Q7,37 3,27Z"/><path class="ey" d="M37,32.500h3"/></svg></div></div><div class="deck"><div class="card lc" id="lcard"></div></div></main>
+<main id="v-practice" hidden>
   <div class="tabs" id="tabs">
     <button type="button" class="tab" data-m="w">Words</button>
     <button type="button" class="tab" data-m="s">Sentences</button>
@@ -143,7 +153,9 @@ body{isolation:isolate}
       <button class="ghost" id="reset">Reset progress</button>
     </div>
   </div>
+</main>
 </div>
+<nav class="nav" id="nav" aria-label="Main"><button type="button" data-v="journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17q4 4 9 4t9-4zM12 17V3q6 3 6 10h-6M9 7v6H6q0-4 3-6z"/></svg>Journey</button><button type="button" data-v="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11q2 0 2 2v12M7 12h5M7 16h3"/></svg>Practice</button><button type="button" data-v="timeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M11 6h9M11 12h7M11 18h9"/><circle cx="7" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Timeline</button><button type="button" data-v="logbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12q2 0 2 2v16H7q-2 0-2-2zM9 8h6M9 12h6M9 16h3"/></svg>Logbook</button></nav>
 <script>
 {
 const W=[
@@ -551,7 +563,7 @@ function choose(i){
   nextBtn();
 }
 document.addEventListener('keydown',e=>{
-  if(!cur||!cur.I||cur.I.kind!='mc'||phase!='ask'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('v-practice').hidden||!cur||!cur.I||cur.I.kind!='mc'||phase!='ask'||e.ctrlKey||e.metaKey||e.altKey)return;
   const n=parseInt(e.key,10);if(n>=1&&n<=cur.order.length){e.preventDefault();choose(cur.order[n-1])}
 });
 
@@ -598,5 +610,7 @@ $('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed
 chips();ask();
 }
 </script>
+<script src="data/sumatra.js"></script>
+<script src="journey.js"></script>
 </body>
 </html>

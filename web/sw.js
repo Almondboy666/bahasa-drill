@@ -1,6 +1,6 @@
 // Offline support: use the newest page when online, the saved copy otherwise.
 const CACHE = 'bahasa-__VERSION__';
-const FILES = ['./', 'fonts/baloo2.ttf', 'fonts/nunito.ttf', 'manifest.webmanifest', 'icons/192.png'];
+const FILES = ['./', 'journey.css', 'journey.js', 'data/sumatra.js', 'fonts/baloo2.ttf', 'fonts/nunito.ttf', 'manifest.webmanifest', 'icons/192.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
